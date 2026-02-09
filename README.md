@@ -2,124 +2,97 @@
 
 ![Preview](preview.png)
 
-[Watch Video](http://archive.avi.nyc/videos/24/stream)
+[Watch Video](http://archive.avi.nyc/videos/24/stream) | [See It Live](https://archive.avi.nyc/archive/tweefle)
+
+A fullscreen Twitter wall built by [Avi Flombaum](https://avi.nyc) at [Designer Pages](https://www.designerpages.com) for the NeoCon trade shows in Chicago (2009–2011).
 
 ## Overview
 
-For NeoCon '09 we want to create an application that aggregates and syndicates all the real-time conversations about NeoCon from Twitter.
-Additionally, in order to encourage participation, we'll be having raffles. Every tweet is a raffle ticket.
+For NeoCon '09 we created an application that aggregates and syndicates all the real-time conversations about NeoCon from Twitter. Tweets tagged with the event hashtag (#NeoCon09, #NeoCon10, #NeoCon11) streamed across large-format screens on the show floor — profile photos, tweet text, and timestamps flowing in real time with animated transitions.
 
-Description
+To encourage participation, every hour a tweet was picked from the stream at random and the author won a prize from one of the exhibiting brands. Every tweet was a raffle ticket — it turned the wall into a game, with attendees tweeting the hashtag hoping to see their name pop up on the big screen.
 
-1. The Main Application
+## The Tweefle Bots
 
-Homepage
-Stream
-People
-Leaderboard
+**DeTweeter** (Twitter Downloader)
+- Downloaded tweets from search parameters every 10 minutes
+- Parsed them for image URLs (twitpic, flickr)
+- Created local tweet records
 
-Rules
-About
+**ReTweeter** (Twitter Republisher)
+- Took approved tweets and retweeted them to @neocon09 / @neoconchicago
+- Ran every 1 minute
 
-Moderate
-Raffle
-Settings
+## Stack
 
-2. The Tweefle Bots
+- **Rails 2.3.11** with MySQL
+- **MongoMapper** for trends and heartbeat data
+- **HTTParty + Patron** for Twitter API integration
+- **Nokogiri** for HTML/image parsing
+- **ImageScience** for avatar processing
+- **AWS S3** for image storage
+- **Flash (SWF)** for the original fullscreen display client
 
-DeTweeter (Twitter Downloader)
+## Models
 
-Downloads Tweets from Search Parameters  
-Parses them for Image URLS
-Creates Local Tweets
+**Tweet** — Local copy of every downloaded tweet with moderation status
+- `twitter_id` — Corresponds to the twitter id
+- `to_twitter_user_id` / `from_twitter_user_id` — User IDs on Twitter
+- `to_twitter_user_name` / `from_twitter_user_name` — User names on Twitter
+- `from_twitter_user_profile_image_url` — Avatar URL for the sender
+- `raw_tweet_text` — The raw text of the tweet
+- `processed_tweet_text` — The filtered and formatted version
+- `tweeted_at` — The time the tweet was sent
+- `tweet_avatar` — The avatar version to use
+- `status` — New, Approved, Deleted, Spam (defaults to New)
+- `treatment_id` — The visual treatment to use (defaults to blue balloon)
+- `sponsor_id` — The sponsor of the tweet
+- `urls` — Comma-separated URLs parsed from the tweet
+- `destination_urls` — Resolved URLs (follows tinyurl, ping.fm, etc.)
+- `inline_image_urls` — Image URLs filtered from flickr, tweetpic
+- `moderator_id` — FK to the User that moderated this tweet
+- `from_person_id` / `to_person_id` — FK to local Person records
 
-Should run every 10 minutes.
+**Person** — Local copy of Twitter users
+- `twitter_id`, `twitter_user_name`, `twitter_profile_image_url`
+- `sent_tweet_counts`, `received_tweet_counts`
+- `status` — Banned, Trusted, Unverified (default)
 
-ReTweeter (Twitter )
+**Sponsor** — Exhibitor brands linked to sponsored tweets
+- `name`, `treatment_id`
 
-Takes approved tweets (or tweets marked for retweeting) and retweets them to @neocon09 / @neoconchicago
+**Raffle** — Hourly prize drawings from the tweet stream
+- `name`, `start_time`, `end_time`, `tweet_count`, `people_count`, `prize`
 
-Runs every 1 minute.
+**Ticket** — Raffle entries (one per tweet)
+- `raffle_id`, `tweet_id`, `person_id`
 
-3. Models
+**Treatment** — Visual themes for tweet display (colored speech bubbles)
 
-Tweet - Stores local copy of tweets downloaded by the DeTweeter
+**Setting** — Runtime configuration (hashtag, refresh rate, etc.)
 
-twitter_id - Corresponds to the twitter id.
+**User** — Application users (admin, editor, guest)
 
-to_twitter_user_id - The ID of the user on twitter that this tweet was sent to.
-from_twitter_user_id - The ID of the user on twitter that sent this tweet.
+## The Main Application
 
-to_twitter_user_name - The name of the user on twitter that this tweet was sent to.
-from_twitter_user_name - The name of the user on twitter that sent this tweet.
+- **Homepage** — Dashboard
+- **Stream** — Live tweet stream
+- **People** — Twitter user directory
+- **Leaderboard** — Top tweeters
+- **Moderate** — Tweet moderation queue
+- **Raffle** — Prize drawing interface
+- **Settings** — Runtime configuration
 
-from_twitter_user_profile_image_url - Avatar URL for the person who sent the tweet. Should validate image extension if not, assign one of the defaults.
+## Data
 
-raw_tweet_text - The raw text of the tweet.
-processed_tweet_text - The filtered and formatted version of the tweet.
+The original production database from NeoCon 2009 contained ~4,000 approved tweets from 733 unique Twitter users. This data survives in SQL dumps and CSV exports.
 
-tweeted_at - The time the tweet was sent.
+## The Revival (2026)
 
-tweet_avatar - The avatar version to use.
+The tweet data was extracted and rebuilt as a modern recreation within [Avichive](https://archive.avi.nyc), a Rails 8 archive browser app. The revival streams the original 2009 tweets with real profile photos (via [unavatar.io](https://unavatar.io)), attached twitpic images, and links back to the original posts on X.com — many of which are still live 17 years later.
 
-status - New, Approved, Deleted, Spam, defaults to New
+## Events
 
-treatment_id - The id of the treatment to use, defaults to the blue balloon.
-
-sponsor_id - The sponsor of the tweet. Somewhat corresponds to the treatment, defaults to null.
-
-urls - A raw text field with comma-separated URLS parsed from the tweet
-destination_urls - A raw text field, also comma-separated, of the actual urls (should follow and find tinyurl, ping.fm, all the url shortners)
-
-inline_image_urls - A raw text field, also comma-separated, of all the urls that are of images (filters from flickr, tweetpic)
-
-moderator_id - FK to the User that moderated this tweet, defaults to null.
-
-from_person_id - FK to the Person that sent this tweet, a local copy of their account.
-to_person_id - FK to the Person that this tweet was sent too, referencing the local copy of their account in the peoples table.
-
-User - Users of the tweefle application (restful auth generator)
-
-role - admin, editor, guest
-
-Person - People on twitter
-
-twitter_id
-twitter_user_name
-twitter_profile_image_url
-sent_tweet_counts
-received_tweet_counts
-status - Banned, Trusted, Unverified (default)
-
-Sponsor - Corresponds to special tweets
-
-name
-treatment_id
-
-Raffle
-
-name
-start_time
-end_time
-tweet_count
-people_count
-prize
-
-Ticket 
-
-raffle_id
-tweet_id
-person_id
-
-Setting
-
-name
-value
-
-Treatments
-
-name
-
-
-
-
+- **NeoCon 2009** — Chicago, June 2009 (first year)
+- **NeoCon 2010** — Chicago, June 2010
+- **NeoCon 2011** — Chicago, June 2011 (final year)
