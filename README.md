@@ -1,6 +1,10 @@
-Tweefle for NeoCon 09
+# Tweefle for NeoCon 09
 
-Overview
+![Preview](preview.png)
+
+[Watch Video](http://archive.avi.nyc/videos/24/stream)
+
+## Overview
 
 For NeoCon '09 we want to create an application that aggregates and syndicates all the real-time conversations about NeoCon from Twitter.
 Additionally, in order to encourage participation, we'll be having raffles. Every tweet is a raffle ticket.
