@@ -1,0 +1,9 @@
+<%- trend[:tweets].each do |tweet| -%>
+	<div id="stub4" class="card stats hidden">
+	  <section class="icon"></section>
+	  <details>
+	    <summary>Everyone is buzzing about <span><%= trend[:keyword] -%></span></summary>
+	    <p>&ldquo;<%= tweet[:processed_tweet_text] -%>&rdquo;</p> 
+	  </details>
+	</div>
+<%- end -%>

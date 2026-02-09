@@ -1,0 +1,16 @@
+<div id="trend_<%= trend.trend_id -%>" class="card mood hidden new">
+  <section class="icon"></section>
+  <details>
+    <summary><%= Tweet::TrendsHash[trend.topic][:title] -%></summary>
+    <ul>
+      <% hottest_tweet = trend.tweets.sort_by{|t| t.values.first["score"].to_i }.reverse.first.values.first %>
+    	<li><%= basic_clean(hottest_tweet["processed_tweet_text"]) -%></li>
+    	<li>Posted <%= time_ago_in_words(hottest_tweet["tweeted_at"]) -%> ago by <%= hottest_tweet["from_twitter_user_name"] -%></li>
+    	
+			<%- trend.tweets.reject{|t| t.keys.first.to_i == hottest_tweet["tweet_id"].to_i}.first(2).each do |tweet| -%>
+	    	<li><%= truncate(basic_clean(tweet.values.first["processed_tweet_text"]), :length => 104) -%></li>
+    	  <li>Posted <%= time_ago_in_words(tweet.values.first["tweeted_at"]) -%> ago by <%= tweet.values.first["from_twitter_user_name"] -%></li>
+			<%- end -%>
+    </ul> 
+  </details>
+</div>

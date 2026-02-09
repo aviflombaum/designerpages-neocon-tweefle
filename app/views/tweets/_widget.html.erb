@@ -1,0 +1,16 @@
+<div class="tweet_wrapper_<%= tweet.treatment.name != 'red' ? 'blue' : 'red' -%>">
+	<div class="rounded_tweet_box">
+		<div class="rounded_tweet_box_tr">
+			<div class="rounded_tweet_box_tl">
+				<div class="tweet_content">
+					<p class="content"><%= tweet.twitter_tweet_html -%></p>
+					<p class="tweet_data">
+						<%= link_to tweet.from_twitter_user_name, tweet.author.twitter_profile_url, :class => 'twitter_user', :target => "_blank" -%> |
+						<span class="twitter_time"><%= link_to time_ago_in_words(tweet.tweeted_at), tweet.twitter_tweet_url, :target => "_blank" %></span>
+					</p>
+				</div>
+			</div>
+		</div>									
+	</div>
+	<div class="<%= index.even? ? "even" : "odd" %>"></div>
+</div>

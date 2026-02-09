@@ -1,0 +1,291 @@
+/* @group Widget Main */
+body {
+	margin: 0; padding: 0;
+}
+.designer_pages_twitter_widget{
+	display:block;
+	margin:0;
+	padding: 0;
+	background: #93d8f6 url(/images/widget/background_blue_gradient.gif) repeat-x fixed 0 top;	
+	font: 100%/.95em "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+}
+
+
+h2.designer_pages_twitter_head{
+	display:block;
+	margin:0;
+	background-color: #d41b1b;
+	color: white;
+	font-size: 1.05em;
+	font-weight: bold;
+	line-height: 1.3em;
+	padding: .7em .8em;
+}
+h2.designer_pages_twitter_head a{
+	color: #fff;
+	text-decoration: none;
+}
+h3.neoconbuzz{
+	display:block;
+	margin: 0;
+	padding: .1em .7em .7em;
+	color: black;
+	font-size: .75em;
+	font-weight: bold;
+
+}
+h3.neoconbuzz a,
+h3.neoconbuzz a:link,
+h3.neoconbuzz a:visited,
+h3.neoconbuzz a:active{
+	text-decoration:none;
+	color: black;
+}
+h3.neoconbuzz a:hover{
+	text-decoration:none;
+	color: inherit;
+}
+.buzzlink{
+	display:inline-block;
+	margin: 0;
+	padding: 0 15px 0 0;
+	background: url(/images/widget/carrot.gif) no-repeat right center;
+}
+.designer_pages_twitter_widget_tweets{
+	display:block;
+	margin:0;
+	padding:0;
+}
+.designer_pages_twitter_foot{
+	display:block;
+	margin:0;
+	padding: 0;	
+	width: 100%;
+	height:54px;
+	background-color: black;
+}
+.designer_pages_twitter_foot_links{
+	display:block;
+	margin: 0 auto;
+	padding:0;
+	width: 200px;
+	height: 54px;
+	margin: 0 auto;
+	text-indent:-9999px;
+	background: transparent url(/images/widget/dpnc.gif) no-repeat center center;	
+}
+a.designerpageslink{
+	display:block;
+	margin:0;
+	padding: 0;	
+	width: 93px;
+	height:54px;
+	float:left;
+}
+a.neoconlink{
+	display:block;
+	margin:0;
+	padding: 0;	
+	width: 93px;
+	height:54px;
+	float:right;	
+}
+
+/* @end */
+
+
+
+
+/* @group Tweet content */
+
+/* Tweet Blue */
+
+.tweet_wrapper_blue{
+	display:block;
+	margin:0;
+	padding:0;
+	width: 94%;
+	margin: 8px auto;
+}
+
+.tweet_wrapper_blue .rounded_tweet_box{
+	display:block;
+	margin:0;
+	padding:0;
+	background: #53c0f2 url(/images/widget/tweetbox_blue_br.gif) no-repeat right bottom;
+}
+.tweet_wrapper_blue .rounded_tweet_box_tl{
+	display:block;
+	margin: 0;
+	padding: 0;	
+	background: url(/images/widget/tweetbox_blue_tl.gif) no-repeat left top;
+
+}
+.tweet_wrapper_blue .rounded_tweet_box_tr{
+	display:block;
+	margin: 0;
+	padding: 0;	
+	background: url(/images/widget/tweetbox_blue_tr.gif) no-repeat right top;
+
+}
+.tweet_wrapper_blue .tweet_content{
+	display:block;
+	margin:0;
+	padding:0;
+	height:100% !important;
+	color: #fff;
+	font-size: .8em;
+	background: url(/images/widget/tweetbox_blue_bl.gif) no-repeat left bottom;
+}
+.tweet_wrapper_blue .odd{
+	display: block;
+	margin:0;
+	padding:0;
+	width:100%;
+	height:10px;
+	background: url(/images/widget/blue_bottom_odd.gif) no-repeat left top;	
+}
+.tweet_wrapper_blue .even{
+	display: block;
+	margin:0;
+	padding:0;
+	width:100%;
+	height:10px;
+	background: url(/images/widget/blue_bottom_even.gif) no-repeat right top;	
+}
+.tweet_wrapper_blue a.twitter_user,
+.tweet_wrapper_blue a.twitter_user:link,
+.tweet_wrapper_blue a.twitter_user:visited,
+.tweet_wrapper_blue a.twitter_user:active, 
+.tweet_wrapper_blue .twitter_time a,
+.tweet_wrapper_blue .twitter_time a:link,
+.tweet_wrapper_blue .twitter_time a:visited,
+.tweet_wrapper_blue .twitter_time a:active
+{
+	margin:0;
+	padding:0;
+	text-decoration:none;
+	color: #aae3f8;
+}
+.tweet_wrapper_blue a.twitter_user:hover,
+.tweet_wrapper_blue .twitter_time a:hover{
+	text-decoration:underline;
+	color: #aae3f8;
+}
+.tweet_wrapper_blue p.tweet_data{
+	margin:0;
+	color: #aae3f8;
+	padding: .2em .9em .7em;
+}
+
+.tweet_wrapper_blue p.content,
+.tweet_wrapper_red p.content{
+	margin:0;
+	padding: .7em .9em 0;
+}
+
+/* Tweet Red */
+
+
+.tweet_wrapper_red{
+	display:block;
+	margin:0;
+	padding:0;
+	width: 94%;
+	margin: 8px auto;
+}
+
+.tweet_wrapper_red .rounded_tweet_box{
+	display:block;
+	margin:0;
+	padding:0;
+	background: #d41b1b url(/images/widget/tweetbox_red_br.gif) no-repeat right bottom;
+}
+.tweet_wrapper_red .rounded_tweet_box_tl{
+	display:block;
+	margin: 0;
+	padding: 0;	
+	background: url(/images/widget/tweetbox_red_tl.gif) no-repeat left top;
+
+}
+.tweet_wrapper_red .rounded_tweet_box_tr{
+	display:block;
+	margin: 0;
+	padding: 0;	
+	background: url(/images/widget/tweetbox_red_tr.gif) no-repeat right top;
+
+}
+.tweet_wrapper_red .tweet_content{
+	display:block;
+	margin:0;
+	padding:0;
+	height:100% !important;
+	color: #fff;
+	font-size: .8em;
+	background: url(/images/widget/tweetbox_red_bl.gif) no-repeat left bottom;
+}
+.tweet_wrapper_red .odd{
+	display: block;
+	margin:0;
+	padding:0;
+	width:100%;
+	height: 10px;
+	background: url(/images/widget/red_bottom_odd.gif) no-repeat left top;	
+}
+.tweet_wrapper_red .even{
+	display: block;
+	margin:0;
+	padding:0;
+	width:100%;
+	height:10px;
+	background: url(/images/widget/red_bottom_even.gif) no-repeat right top;	
+}
+.tweet_wrapper_red a.twitter_user,
+.tweet_wrapper_red a.twitter_user:link,
+.tweet_wrapper_red a.twitter_user:visited,
+.tweet_wrapper_red a.twitter_user:active,
+.tweet_wrapper_red .twitter_time a,
+.tweet_wrapper_red .twitter_time a:link,
+.tweet_wrapper_red .twitter_time a:visited,
+.tweet_wrapper_red .twitter_time a:active {
+	margin: 0;
+	padding: 0;
+	text-decoration:none;
+	color: inherit;
+	color: #ee7c7c;
+}
+.tweet_wrapper_red a.twitter_user:hover,
+.tweet_wrapper_red .twitter_time a:hover{
+	text-decoration:underline;
+	color: #ee7c7c;
+}
+.tweet_wrapper_red p.tweet_data{
+	margin:0;
+	padding: .2em .9em .7em;
+	color: #ee7c7c;
+}
+
+.tweet_wrapper_blue .content a,
+.tweet_wrapper_blue .content a:link,
+.tweet_wrapper_blue .content a:visited,
+.tweet_wrapper_blue .content a:active{
+	border-bottom: 1px #75d2fd solid;
+	text-decoration: none;
+	color: #FFFFFF;
+}
+
+
+.tweet_wrapper_red .content a,
+.tweet_wrapper_red .content a:link,
+.tweet_wrapper_red .content a:visited,
+.tweet_wrapper_red .content a:active{
+	border-bottom: 1px #ec7c78 solid;
+	text-decoration: none;
+	color: #FFFFFF;
+}
+
+/* Links to twitter users */
+
+
+
+/* @end */

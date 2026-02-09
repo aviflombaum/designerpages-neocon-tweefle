@@ -1,0 +1,49 @@
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td, input, textarea { margin: 0; padding: 0; border: 0; outline: 0; font-weight: inherit; font-style: inherit; font-family: Helvetica, Arial, sans-serif; vertical-align: baseline;}
+body {line-height: 1; color: black; background: white;}
+html, body {min-height: 100%; height: auto !important; height: 100%;} /* For Thickbox */
+ol, ul {list-style: none;}
+table {	border-collapse: separate; border-spacing: 0;} /* tables still need 'cellspacing="0"' in the markup */
+caption, th, td { text-align: left; font-weight: normal;}
+blockquote:before, blockquote:after, q:before, q:after {content: "";}
+blockquote, q {	quotes: "" "";}
+legend {display: none;} /* Hiding Legend */
+
+.clearfix:after {
+    content: "."; 
+    display: block; 
+    height: 0; 
+    clear: both; 
+    visibility: hidden;
+}   
+
+body .floatleft {float: left};
+body .displayblock {display: block;}
+
+body{font-size: 62.5%; background: url(/images/interface/backgrounds/stream.gif) repeat-x;}
+
+#window {width: 102.4em; height: 76.8em; border: .1em solid #000; padding: 0; position: fixed; top: 0; left: 0;}
+
+#controls {position: fixed; bottom: 0px; margin: 0 auto; opacity: .8; background: #000; color: #FFF; width: 10em; height: 30em; padding: 1em; display: none;}
+#controls ul li a{color: #FFF; font-weight: bold; text-decoration: none; font-size: 1.2em; margin-bottom: .5em; display: block;}
+
+#queue {position: fixed; bottom: 0px; right: 0px; opacity: .8; background: #000; color: #FFF; width: 40em; height: 10em; padding: 1em; overflow: auto; display: none;}
+#queue ul li {margin: 0 0 .2em 0;}
+#queue ul li a{color: #FFF; text-decoration: none; font-size: 1em;}
+#queue ul li a:hover{text-decoration: underline;}
+
+#edit_tweet {position: fixed; bottom: 0px; right: 44.5%; opacity: .8; background: #000; color: #FFF; width: 40em; height: 3em; padding: 1em; overflow: auto; display: none;}
+#edit_tweet ul{margin-top: .6em;}
+#edit_tweet ul li {display: inline; padding: 0 .4em 0 0;}
+#edit_tweet ul li a{color: #FFF; text-decoration: none; font-size: 1em;}
+#edit_tweet ul li a:hover{text-decoration: underline;}
+
+.small-cloud {background-repeat: no-repeat; background-color: transparent; position: fixed; z-index: 5; width: 43.3em; height: 13.2em; background-image: url(/images/copy/stream/big-cloud.png);}
+.big-cloud {background-repeat: no-repeat; background-color: transparent; position: fixed; z-index: 5; width: 17em; height: 2.7em; background-image: url(/images/copy/stream/small-cloud.png);}
+.medium-cloud {background-repeat: no-repeat; background-color: transparent; position: fixed; z-index: 5; width: 27.4em; height: 7.6em; background-image: url(/images/copy/stream/medium-cloud.png);}

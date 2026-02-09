@@ -1,0 +1,207 @@
+/* 0. APPLICATION
+-----------------------------------------------------------------------------------------------
+===============================================================================================*/	
+
+/* 0.1	Reset
+-----------------------------------------------------------------------------------------------*/
+
+html, body, div, span, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td, input, textarea { margin: 0; padding: 0; border: 0; outline: 0; font-weight: inherit; font-style: inherit; font-family: Helvetica, Arial, sans-serif; vertical-align: baseline;}
+body {line-height: 1; color: black; background: white;}
+html, body {min-height: 100%; height: auto !important; height: 100%;} /* For Thickbox */
+ol, ul {list-style: none;}
+table {	border-collapse: separate; border-spacing: 0;} /* tables still need 'cellspacing="0"' in the markup */
+caption, th, td { text-align: left; font-weight: normal;}
+blockquote:before, blockquote:after, q:before, q:after {content: "";}
+blockquote, q {	quotes: "" "";}
+legend {display: none;} /* Hiding Legend */
+
+.clearfix:after {
+    content: "."; 
+    display: block; 
+    height: 0; 
+    clear: both; 
+    visibility: hidden;
+}   
+
+body .floatleft {float: left};
+body .displayblock {display: block;}
+
+body{font-size: 62.5%;}
+
+h1 {font-size:2em}  /* displayed at 24px */
+h2 {font-size:1.5em}  /* displayed at 18px */
+h3 {font-size:1.25em}  /* displayed at 15px */
+h4 {font-size:1em}  /* displayed at 12px */
+
+a{text-decoration: none;}
+
+input, select, th, td {font-size:.8em}
+input[type='submit'] {padding: .4em; border: .1em solid #000;}
+
+button{
+	font-size: .8em;
+	margin:0 .7em 0 0;
+	background-color:#f5f5f5;
+	border:.1em solid #dedede;
+	border-top:.1em solid #eee;
+	border-left:.1em solid #eee;
+	line-height:130%;
+	text-decoration:none;
+	font-weight:bold;
+	color:#565656;
+	cursor:pointer;
+	width:auto;
+	overflow:visible;
+	display: block;
+}
+button.inline {
+	display:block;
+	float:left;	
+}
+button[type]{
+	padding:0.2em 0.4em 0.2em 0.2em;
+	/*padding:.5em 1em .5em .7em;*/ /* Links */
+	line-height:1.7em; /* Safari */
+}
+*:first-child+html button[type]{
+	padding:.4em 1em .3em .7em; /* IE7 */
+}
+button img {
+	margin:0 .3em -0.3em 0 !important;
+	padding:0;
+	border:none;
+	width:1.6em;
+	height:1.6em;
+}
+button:hover{
+	background-color:#dff4ff;
+	border:.1em solid #c2e1ef;
+	color:#336699;
+}
+button:active{
+	background-color:#6299c5;
+	border:.1em solid #6299c5;
+	color:#fff;
+}
+
+/* POSITIVE */
+
+button.positive{
+	color:#529214;
+}
+button.positive:hover{
+	background-color:#E6EFC2;
+	border:.1em solid #C6D880;
+	color:#529214;
+}
+button.positive:active{
+	background-color:#529214;
+	border:.1em solid #529214;
+	color:#fff;
+}
+
+/* NEGATIVE */
+
+button.negative{
+  color:#d12f19;
+}
+button.negative:hover{
+  background:#fbe3e4;
+  border:.1em solid #fbc2c4;
+  color:#d12f19;
+}
+button.negative:active{
+	background-color:#d12f19;
+	border:.1em solid #d12f19;
+	color:#fff;
+}
+
+select { border: .1em solid #000; }
+
+textarea.inline-edit {border: .1em solid #FFF; cursor: pointer; background: #FFFFFF;}
+textarea.inline-edit.hover {background: #FFF4BF; border-color: #EFDB00;}
+textarea.inline-edit.edit {background: #FFF; cursor: default; border-color: #000;}
+
+ol {font-size: 1.6em; border-top: .1em solid #000;}
+
+ol li {clear: both; border-bottom: .1em solid #000; padding: .6em;}
+
+/* Person Styling - First Column */
+form.person, form.tweet {float: left;}
+form.images {float: left;}
+
+form.person img {float: left; padding-right: .6em; padding-top: .4em;}
+form.person p {float: left;}
+form.person p a {display: block; margin-bottom: .2em;}
+
+form.person em {font-size: .8em; padding-bottom:.4em; padding-left:1.4em; padding-top:0.1em; background-repeat: no-repeat;}
+form.person em.sent{background-image: url(/images/interface/icons/sent_tweets.png)}
+form.person em.received{background-image: url(/images/interface/icons/received_tweets.png)}
+form.person em.approved{background-image: url(/images/interface/icons/approved_tweets.png)}
+form.person em.spam{background-image: url(/images/interface/icons/spam_tweets.png)}
+
+form.person select{display: block; margin-top: .4em;}
+form.person input[type='submit']{display: none;}
+
+form.tweet {padding-left: 1.2em;}
+form.tweet textarea {width: 34em; height: 100%; float: left; margin-right: .8em;}
+form.tweet select{margin: 0 .1em .1em .1em;}
+form.tweet button{margin-top: .2em;}
+
+form.images ul li {padding: 0; margin: 0;}
+form.images ul li img.thumb{float: left;}
+form.images ul li a.delete {margin-left: -1em;}
+
+.pagination {
+  background: #F1F1F1;
+  border: 1px solid #E5E5E5;
+  text-align: center;
+  padding: 1em; }
+  .pagination a, .pagination span {
+    padding: .2em .3em; }
+  .pagination span.disabled {
+    color: #AAA; }
+  .pagination span.current {
+    font-weight: bold;
+    background: transparent url(/images/interface/pagination-circle.gif) no-repeat 50% 50%; }
+  .pagination a {
+    text-decoration: none;
+    color: black; }
+    .pagination a:hover, .pagination a:focus {
+      text-decoration: underline; }
+
+#admin_menu {
+  background: #F1F1F1;
+  border: 1px solid #E5E5E5;
+  text-align: center;
+  padding: 1em; 
+}	
+#admin_menu a{
+	padding: .2em .3em; 
+}  
+#admin_menu a {
+	text-decoration: none;
+	color: black; 
+}
+#admin_menu a:hover, #admin_menu a:focus {
+	text-decoration: underline; 
+}
+#admin_menu ul li {display: inline;}
+
+#search {
+  background: #F1F1F1;
+  border: 1px solid #E5E5E5;
+  text-align: right;
+  padding: 1em;	
+}
+#q, #search select, input[type=submit] {
+	font-size: 1.2em;
+	padding: 6px;
+}

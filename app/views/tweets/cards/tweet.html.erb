@@ -1,0 +1,18 @@
+<%- @posts.each do |post| -%>
+<div id="stub3" class="card tweet hidden">
+  <section class="icon"></section>
+  <details>
+    <cite>
+      <div>
+        <p><span>By <%= post[:from_twitter_user_name] -%></span><br/>
+          <%= post[:tweeted_at] -%>
+        </p>
+        <img src="<%= post[:from_twitter_user_profile_image_url] -%>" alt="" />
+      </div>  
+    </cite>
+    <div>
+      <p>&ldquo;<%= post[:processed_tweet_text] -%>&rdquo;</p> 
+    </div> 
+  </details>
+</div>
+<%- end -%>

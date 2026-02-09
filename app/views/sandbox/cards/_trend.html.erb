@@ -1,0 +1,30 @@
+<div class="content trend new card" data-state="current" id="trend_<%= trend.trend_id -%>" >
+	<div class="trend-header">
+		<%= Tweet::TrendsHash[trend.topic][:title] -%>
+	</div>
+	
+	<% hottest_tweet = trend.tweets.sort_by{|t| t.values.first["score"].to_i }.reverse.first.values.first %>
+	<div class="tweet">
+		<div class="tweet-inner">
+			<div class="centered-text"><%= basic_clean(hottest_tweet["processed_tweet_text"]) -%></div>
+			<div class="author">
+				<img class="author-image" src="<%= hottest_tweet['from_twitter_user_profile_image_url'] %>" style="height: 100px; width:100px">
+				<h1><%= hottest_tweet["from_twitter_user_name"] -%></h1>
+				<h5><%= time_ago_in_words(hottest_tweet["tweeted_at"]) -%> Ago </h5>
+			</div>
+		</div>
+	</div>
+	
+	<%- trend.tweets.reject{|t| t.keys.first.to_i == hottest_tweet["tweet_id"].to_i}.first(2).each do |tweet| -%>
+		<div class="tweet">
+			<div class="tweet-inner">
+				<div class="centered-text"><%= truncate(basic_clean(tweet.values.first["processed_tweet_text"]), :length => 104) -%></div>
+				<div class="author">
+					<img class="author-image" src="<%= tweet.values.first['from_twitter_user_profile_image_url'] %>" style="height: 100px; width:100px">
+					<h1><%= tweet.values.first["from_twitter_user_name"] -%></h1>
+					<h5><%= time_ago_in_words(tweet.values.first["tweeted_at"]) -%> Ago</h5>
+				</div>
+			</div>
+		</div>
+	<% end %>
+</div>

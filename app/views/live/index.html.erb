@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<head>
+  <title>NeoCon Live</title>
+  <link href="/stylesheets/live.css" media="screen" rel="stylesheet" type="text/css" />
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js" type="text/javascript"></script>
+</head>
+<body>
+ 
+	<div id="admin-menu">
+	  <ul>
+			<li><a href="#" id="trends">Trending Words</a></li>
+			<li><a href="#" id="moods">Moods</a></li>
+			<li><a href="#" id="test">Load Test Data</a></li>
+	  </ul>
+	</div>
+ 
+	<!-- Target size 1280 x 720 -->    
+    <aside class="clearfix">
+      <header></header>
+      <dl>
+        <dt class="grade_a">LOREM IPSUM</dt>
+        <dd class="grade_a">
+          <p>
+            &ldquo;Already over 330 Best of NeoCon entries and still counting. Nearly 5000 products added to MyNeoCon. Looks like business is back!&rdquo;
+          </p>
+          <span>20 Minutes Ago</span>
+        </dd>
+        
+        <dt class="grade_b">TRENDING TOPICS</dt>
+        <dd class="grade_b">
+          <ul>
+            <li>elevators</li>
+            <li>rusysupov</li>
+            <li>bathrooms</li>
+            <li>designer pages</li>
+            <li>chair</li>
+            <li>lighting</li>
+          </ul>
+        </dd>
+        
+        <dt class="grade_c">MOST POPULAR EXHIBITORS</dt>
+        <dd class="grade_c">
+          <ul>
+            <li>
+              <img src="/images/live/heller.jpg" alt="" />
+            </li>
+            <li>
+              <img src="/images/live/heller.jpg" alt="" />
+            </li>
+            <li>
+              <img src="/images/live/heller.jpg" alt="" />
+            </li>
+            <li>
+              <img src="/images/live/heller.jpg" alt="" />
+            </li>
+          </ul>
+        </dd>
+      </dl>
+    </aside>
+      
+    <section id="main">
+      <article>
+        <time>Tues <span>June 16</span> 10:02Am</time>
+        <section class="card-wrapper">
+          <!-- <div class="card" style="background-color: #fff"> I have stuff in me and i'm a card</div> -->
+        </section>
+      </article>
+    </section>
+    
+    <section id="power">
+    </section>
+    
+    <section id="hold"></section> 
+    <script type="text/javascript">
+
+    //the vars
+      var win_h; var main_w; var li_count; var li_increment; var target_y; var target_x; var count = 1.0; var ct;
+      var aside_w = $('aside').width(); var $win = $(window); var $purgatory = $('#hold');
+      var $section_main = $('section#main'); var $grade_li = $('aside .grade_b li');
+      var $section_article = $('section#main article'); var $card = $('section.card-wrapper');
+    
+    //the functions
+      //calculate the size of the main section
+      function setTargetMainSectionSize(){
+        win_h = $win.height();
+        main_w = $win.width()-aside_w;
+        $section_main.css({'display': 'inline-block', 'height': win_h, 'width': main_w });
+        $section_article.css({'height': win_h, 'width': main_w });
+      }
+      //decrease opacity of .grade_b lis incrementally
+      function opacitizeLis(){
+        li_count = $grade_li.length; //will there be more than 6 of these? maybe bind to live?
+        li_increment = 0.75/(li_count-1); //min opacity is 0.25
+        
+        for(var i=1; i<li_count; i++){
+          count -= li_increment;
+          $('aside .grade_b li:eq('+i+')').css({'opacity': count});
+        }
+      }
+      //calculate the offset of the cardwrapper
+      function idealArticleOffset(){
+        offset = $card.offset();
+        target_y = parseFloat(offset.top);
+        target_x = parseFloat(offset.left);
+      }
+      //iterate over items and add/remove classes appropriately
+      //!currently an infinite loop
+      function go($items){
+        if(runonce == true){
+          $r.removeClass('incoming').addClass('outgoing');
+        }
+        $r = $items.eq(ct);
+        $r.css({'position': 'absolute', 'top':  target_y, 'left': target_x }).removeClass('hidden').removeClass('outgoing').addClass('incoming');        
+        if(ct == ($items.size() - 1)){
+          ct = 0;
+        } else {
+          ct++;
+        }
+        runonce = true;
+        setTimeout("go($items, runonce)", 5000);
+      }
+      //append data to div, set vars, call go()
+      function insertAndAnimate(data){
+        $purgatory.append(data);
+        $items = $purgatory.find('.card');
+        ct = 0;
+        runonce = false;
+        go($items);
+      }
+      
+    //binds and calls
+      //
+      $win.bind('load resize', function(){
+        setTargetMainSectionSize();
+        idealArticleOffset();
+      });
+      
+      opacitizeLis();
+      
+			function trends() {
+				console.log('Hello from trends()!');
+				
+				$.ajax({
+					url: '/stream/show',
+					data: 'type=trend',
+					success: function(d) {						
+						insertAndAnimate(d.html);
+					}
+				})
+			}
+			
+			function moods() {
+				console.log('Hello from moods()!');
+				
+				$.ajax({
+					url: '/stream/show',
+					data: 'type=mood',
+					success: function(d) {
+						insertAndAnimate(d.html);
+					}
+				})
+				
+			}
+
+			function positive() {
+				console.log('Hello from positive()!');
+				
+				$.ajax({
+					url: '/stream/show',
+					data: 'type=positive',
+					success: function(d) {
+						insertAndAnimate(d);
+					}
+				})
+			}			
+			
+			function testData() {
+      	$.ajax({
+        	url:'/live/posts',
+        	success: function(d){
+        		insertAndAnimate(d);
+        	}
+      	});				
+			}
+
+			function addClickHandlers() {
+				$('#trends').click(function() { 
+					trends();
+				})
+				$('#moods').click(function() {
+					moods();
+				})
+				$('#positive').click(function() { 
+					positive();
+				})
+				$('#test').click(function() { 
+					testData();
+				})
+			}
+
+      //wait for everything to load to avoid race condition
+      $win.load(function(){
+				addClickHandlers();
+        // $.ajax({
+        //   url:'/live/posts',
+        //   success: function(d){
+        //     insertAndAnimate(d);
+        //   }
+        // });
+        
+      })
+      
+    </script>
+</body>
+</html>

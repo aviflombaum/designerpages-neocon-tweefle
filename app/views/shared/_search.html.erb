@@ -1,0 +1,8 @@
+<div id="search">
+<%- form_tag(search_tweets_path, :method => "get") do -%>  
+	<%= label_tag(:q, "Search for:") %>  
+	<%= text_field_tag(:q) -%>  
+	<%= select_tag(:type, options_for_select([['Tweet', 'tweet'], ['Username', 'username']])) -%>	
+	<%= submit_tag("Search") -%> 
+<%- end -%> 
+</div>

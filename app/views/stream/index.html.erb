@@ -1,0 +1,32 @@
+<% if params[:window] %>
+<div id="window">
+
+</div>
+<%end %>
+
+<% if params[:grid] %>
+<% for x in (0..32) %>
+	<% for y in (0..24) %>
+		<%= "<div class='x#{x}y#{y}-dot'></div>" %>
+	<% end %>
+<% end %>	
+<% end %>
+
+<div class="small-cloud off" id="cloud_1"></div>
+<div class="medium-cloud off" id="cloud_2"></div>
+<div class="big-cloud off" id="cloud_3"></div>
+
+<div id="controls">
+	<ul>
+		<li><a href="#" id="load_tweets">Load Tweets</a></li>
+		<li><a href="#" id="start_next_tweet">Start Next Tweet</a></li>
+		<li><a href="#" id="view_queue">View Queue</a></li>
+	</ul>
+</div>
+
+<div id="queue">
+</div>
+
+<div id="edit_tweet">
+</div>
+

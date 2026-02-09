@@ -1,0 +1,11 @@
+<% pagination = will_paginate @people -%>
+<%= pagination -%>
+
+<div id="loading" style="display: none; position: fixed; right: 0; top: 0; font-size: 1.6em; font-weight: bold; padding: .6em">Sending...</div>
+
+<ol>
+	<% for person in @people %>
+		<%= render :partial => 'people/person', :locals => {:person => person} -%>
+	<% end %>
+</ol>
+<%= pagination %>

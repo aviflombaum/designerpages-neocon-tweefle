@@ -1,0 +1,67 @@
+<% if params[:window] %>
+<div id="window">
+
+</div>
+<%end %>
+
+<% if params[:grid] %>
+<% for x in (0..32) %>
+	<% for y in (0..24) %>
+		<%= "<div class='x#{x}y#{y}-dot'></div>" %>
+	<% end %>
+<% end %>	
+<% end %>
+
+<!-- <div class="small-cloud off" id="cloud_1"></div>
+<div class="medium-cloud off" id="cloud_2"></div>
+<div class="big-cloud off" id="cloud_3"></div> -->
+
+<div id="controls">
+	<ul>
+		<li><a href="#" id="load_tweets">Load Tweets</a></li>
+		<li><a href="#" id="start_next_tweet">Start Next Tweet</a></li>
+		<li><a href="#" id="view_queue">View Queue</a></li>
+	</ul>
+</div>
+
+<div id="queue">
+</div>
+
+<div id="edit_tweet">
+</div>
+
+<style>
+ol {height: 768px; overflow: hidden;}
+ol .tweet{position: relative;}
+</style>
+<script>
+$(function(){
+	setInterval(function(){
+		$("ol li:first").slideUp('normal', function(){
+			$(this).remove();
+		});
+	}, 3000);
+})
+</script>
+<ol>
+<% for tweet in @tweets %>
+	<li>
+		<div class="tweet <%= tweet.treatment ? tweet.treatment.name : "" %>" id="tweet_<%= tweet.id %>">
+			<div class="corners">
+				<div class="wrapper">
+					<div class="t"></div>
+					<div class="content">
+						<% unless tweet.images.empty? %>
+							<img src="<%= tweet.images[0].public_default_cropped_url %>" alt='' />
+						<% end %>
+						<p><%= tweet.processed_tweet_text %></p>
+						<small><%= tweet.from_twitter_user_name %></small>
+					</div>
+				</div>
+			</div>
+			<div class="b"><div></div></div>
+			<div class="<%= tweet.avatar || 'boy' %>-avatar"></div>
+		</div>
+	</li>
+<% end %>
+</ol>

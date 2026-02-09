@@ -1,0 +1,78 @@
+<% begin %>
+<li class="clearfix person-<%= tweet.author.id -%>" id="tweet_<%= tweet.id -%>">
+	<% form_for :person, tweet.author, {:url => person_path(tweet.author), :html => {:method => "PUT", :class => "person"}} do |f| -%>
+		<fieldset>
+			<%= link_to image_tag(tweet.from_twitter_user_profile_image_url, :alt => tweet.author.twitter_user_name, :width => 48, :height => 48), tweet.author.twitter_profile_url %>
+			
+			<p>
+				<%= link_to tweet.from_twitter_user_name, person_path(tweet.author) -%>
+				<em class="sent"><%= tweet.author.sent_tweets_count -%></em>
+				<em class="received"><%= tweet.author.received_tweets_count -%></em>
+				<em class="approved"><%= tweet.author.approved_tweets_count -%></em>
+				<em class="spam"><%= tweet.author.spam_tweets_count -%></em>
+				<select name="person[status]" id="person_<%= tweet.author.id -%>_status_from_tweet_<%= tweet.id -%>">
+					<% Person::StatusHash.each do |name, value| -%>
+						<option value="<%= value -%>" <%= "selected=\"selected\"" if tweet.author.status == value -%>><%= name.to_s.capitalize -%></option>
+					<% end -%>
+				</select>
+			</p>
+			
+			<input type="submit" />
+		</fieldset>
+	<% end -%>
+
+	<% form_for :tweet, tweet, {:url => tweet_path(tweet), :html => {:method => "PUT", :class => "tweet"}} do |f| -%>
+		<fieldset>
+			<textarea class="inline-edit" id="tweet_<%= tweet.id -%>_processed_tweet_text" name="tweet[processed_tweet_text]" rows="3" cols="40"><%= tweet.processed_tweet_text -%></textarea>
+
+			<select name="tweet[status]" id="tweet_<%= tweet.id -%>_status" class="floatleft">
+				<% Tweet::StatusHash.each do |name, value| -%>
+					<option value="<%= value -%>" <%= "selected=\"selected\"" if tweet.status == value -%>><%= name.to_s.capitalize -%></option>
+				<% end -%>
+			</select>
+
+			<select name="tweet[sponsor_id]" id="tweet_<%= tweet.id -%>_sponsor">
+				<% @sponsors.each do |sponsor| -%>
+					<option value="<%= sponsor.id -%>" <%= "selected=\"selected\"" if tweet.sponsor_id == sponsor.id -%>><%= sponsor.name.capitalize -%></option>
+				<% end -%>
+					<option <%= "selected=\"selected\"" unless tweet.sponsor_id -%> value="">No Sponsor</option>
+			</select>
+
+			<select name="tweet[treatment_id]" id="tweet_<%= tweet.id -%>_treatment" class="floatleft">
+				<% @treatments.each do |treatment| -%>
+					<option value="<%= treatment.id -%>" <%= "selected=\"selected\"" if tweet.treatment_id == treatment.id -%>><%= treatment.name.capitalize -%></option>
+				<% end -%>
+			</select>
+
+			<select name="tweet[avatar]" id="tweet_<%= tweet.id -%>_avatar" style="display: block;">
+				<% @avatars.each do |avatar| -%>
+					<option value="<%= avatar -%>" <%= "selected=\"selected\"" if tweet.avatar == avatar -%>><%= avatar -%></option>
+				<% end -%>
+			</select>
+
+	    <button type="submit" class="inline">Update Tweet</button>
+		</fieldset>
+	<% end -%>
+	
+	<% if tweet.tumbled_at.nil? -%>
+		<% form_for :tweet, tweet, {:url => tumblr_path(tweet), :html => {:method => "PUT", :class => "tumblr"}} do |f| -%>
+			<button type="submit" class="inline">Tumble</button>
+		<% end -%>
+	<% end -%>
+	
+	<% form_for :image, tweet, {:url => tweet_images_path(tweet), :html => {:method => "POST", :multipart => true, :class => "images"}} do |f| -%>
+		<fieldset>
+			<% unless tweet.images.empty? -%>
+			<ul>
+				<% for image in tweet.images -%>
+					<li>
+						<%= link_to image_tag(image.public_filename(:thumb_cropped), :class => "thumb"), image.public_filename, :class => "zoom", :target => "_blank" -%>
+						<%= link_to image_tag("/images/interface/icons/delete.png"), tweet_image_path(tweet, image), :method => :delete, :confirm => "Are you sure you want to remove this image?", :class => "delete" -%></li>
+				<% end -%>
+			</ul>
+			<% end %>
+		</fieldset>
+	<% end %>			
+</li>
+<% rescue %>
+<% end %>

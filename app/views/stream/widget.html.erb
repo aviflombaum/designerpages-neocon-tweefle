@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Language" content="en" />
+	
+  <%= stylesheet_link_tag 'stream/widget' -%>
+
+  <title>#NeoCon</title>
+	<style>
+		body{
+			background-color: #<%= params[:background] -%>;
+			overflow: hidden;
+		}
+		a.buzzlink {color: #000; font-size: 0.8em; margin-left: 0.8em;}
+	</style>
+</head>
+<body>
+	<div class="designer_pages_twitter_widget">
+		<h2 class="designer_pages_twitter_head"><a href="http://tweefle.neocon.designerpages.com" target="_blank">Twitter Buzz from #NeoCon</a></h2>
+		<div class="designer_pages_twitter_widget_tweets">
+			<% @tweets.each_with_index do |tweet, i| -%>
+				<%= render :partial => 'tweets/widget', :locals => {:tweet => tweet, :index => i} -%>
+			<% end %>
+			<h3 class="neoconbuzz"><a class="buzzlink"href="http://tweefle.neocon.designerpages.com">More #NeoCon Buzz</a></h3>
+			<div class="designer_pages_twitter_foot">
+				<div class="designer_pages_twitter_foot_links">
+					<a class="designerpageslink" target="_blank" href="http://tweefle.neocon.designerpages.com">Designer Pages</a><a class="neoconlink" href="http://tweefle.neocon.designerpages.com" target="_blank">NeoCon</a>
+				</div>
+			</div>			
+		</div>
+	</div>
+	<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+	</script>
+	<script type="text/javascript">
+	try {
+	var pageTracker = _gat._getTracker("UA-230918-18");
+	pageTracker._trackPageview();
+	} catch(err) {}</script>	
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<head>
+  <title>NeoCon Live</title>
+  
+  <style type="text/css">
+    /* @group RESETS */
+
+    html, body, div, span, applet, object, iframe,
+    h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+    a, abbr, acronym, address, big, cite, code,
+    del, dfn, em, font, img, ins, kbd, q, s, samp,
+    small, strike, strong, sub, sup, tt, var,
+    b, u, i, center,
+    dl, dt, dd, ol, ul, li,
+    fieldset, form, label, legend,
+    table, caption, tbody, tfoot, thead, tr, th, td {
+    	margin: 0;
+    	padding: 0;
+    	border: 0;
+    	outline: 0;
+    	vertical-align: baseline;
+    	background: transparent;
+    	font: 100% Helvetica, Arial, "Helvetica Neue", Geneva, sans-serif;
+    }
+    body {
+    	line-height: 1;
+    }
+    ol, ul {
+    	list-style: none;
+    }
+    blockquote, q {
+    	quotes: none;
+    }
+    blockquote:before, blockquote:after,
+    q:before, q:after {
+    	content: '';
+    	content: none;
+    }
+    ins {
+    	text-decoration: none;
+    }
+    del {
+    	text-decoration: line-through;
+    }
+    a, :focus {
+       outline: none;
+    }
+    button::-moz-focus-inner,
+    input[type="reset"]::-moz-focus-inner,
+    input[type="button"]::-moz-focus-inner,
+    input[type="submit"]::-moz-focus-inner,
+    select::-moz-focus-inner,
+    input[type="file"] > input[type="button"]::-moz-focus-inner {
+        border: none;
+    }
+    table {
+    	border-collapse: collapse;
+    	border-spacing: 0;
+    }
+    .hidden{ 
+    	display: none !important;
+    	}
+
+    /* @end */
+
+    /* @group Color Sets */
+
+    body{
+    	background-color: #ab1882;
+
+    }
+    aside {
+    	background-color: #0f1e32;
+    }
+    aside dt.grade_a{
+    	color: #f3b112;
+    }
+    aside .grade_a {
+    	background-color: #0e2b51;
+    }
+    aside dt.grade_b{
+    	color: #1fbdca;
+    }
+    aside .grade_b {
+    	background-color: #0e2441;	
+    }
+    aside dt.grade_c{
+    	color: #ef6c45;
+    }
+
+    time,
+    dd.grade_a,
+    dd.grade_b {
+    	color: #fff;
+    }
+
+    /* @end */
+
+
+
+    /* @group Layout */
+    html, body {
+    	height:100%;
+    	overflow:hidden;
+    }
+    aside {
+    	display:inline-block;
+    	float:left;
+    	width:335px;
+    	height:100%;
+    	-webkit-box-shadow: #3c0a4b 1px 0px 100px;
+    	-moz-box-shadow: #3c0a4b 1px 0px 100px;
+
+    }
+    section#main{
+    	display: none;
+    	float: left;
+    	overflow:hidden;
+    }
+
+
+
+    /* @end */
+
+    /* @group aside */
+
+    aside header{
+    	display:block;
+    	width: 335px;
+    	height:109px;
+    	background: #0c3265 url(/images/live/neoconlive_logo.png) no-repeat;
+    }
+    aside dl{
+    	display:block;
+    }
+    aside dl > *{
+    	padding: 0 42px;
+    }
+    aside dt{
+    	font-size: 17px;
+    	font-weight: bold;
+    	padding-top: 16px;
+    	padding-bottom: 16px;
+    }
+    aside dd {
+    	padding-bottom: 22px;
+    }
+
+    dd.grade_a p {
+    	font-size: 17px;
+    	line-height: 1.2em;
+    	margin-bottom:10px;
+    }
+    dd.grade_a span{
+    	font-size: 12px;
+    }
+    dd.grade_b li {
+    	font-weight: bold;
+    	margin-bottom:2px;
+    }
+    dd.grade_c ul{
+    	margin-top: 6px;
+    }
+    dd.grade_c li {
+    	width: 121px;
+    	height: 54px;
+    	float: left;
+    	margin-bottom: 5px;
+    }
+    dd.grade_c li:nth-child(even){
+    	margin-left: 5px;
+    }
+
+    /* @end */
+
+    /* @group MAIN */
+    time{
+    	position: absolute;
+    	top:20px;
+    	right:40px;
+    	text-transform: uppercase;
+    	font-size: 14px;
+    }
+    time span{
+    	font-weight:bold;
+    }
+    section#main article{
+    	display:table-cell;
+    	vertical-align:middle;
+    }
+    section.card-wrapper{
+    	display:block;
+    	width: 718px;
+    	height:454px;
+    	margin: 0 auto;
+    	-webkit-box-shadow: #3c0a4b 0px 20px 200px;
+    	-moz-box-shadow: #3c0a4b 0px 20px 100px;
+    }
+    section.card-wrapper.new {
+    	/*width: 1436px;
+    	height: 908px;*/
+    }
+    section#power {
+    	display:block;
+    	width: 232px;
+    	height: 29px;
+    	position: absolute;
+    	bottom: 20px;
+    	right: 40px;
+    	background-image: url(/images/live/powerd_by_dp.png);
+    }
+    #hold{
+    	display:block;
+    	width: 718px;
+    	height:454px;
+    	margin: 0 auto;
+
+    }
+
+    /* @end */
+
+    .card {
+    	width: 718px;
+    	height:454px;
+    	/*position: absolute;*/
+    }
+    .card.incoming {
+    	z-index: 10;
+    }
+    .card.outgoing {
+    	-webkit-animation-iteration-count: 1;
+    	-webkit-animation-duration: 0.755s;
+    	-webkit-transform: scale(1) translate(0,0);
+    	-webkit-transform-origin: 50% 50%;
+    	opacity: 0;
+    	z-index: 20;
+    }
+    .card.outgoing {
+    	-webkit-animation-name: fadethrough;	
+    }
+    @-webkit-keyframes fadethrough {
+    	0% { 
+    		-webkit-transform: scale(1) translate(0,0); 
+    		opacity: 1; 
+    		-webkit-animation-timing-function: ease-in-out; 
+    		}
+    	100% { 
+    		-webkit-transform: scale(2) translate(-80px,0); 
+    		opacity: 0; 
+    		}
+    }
+    /*@-webkit-keyframes fadein {
+    	0% { 
+    		-webkit-transform: scale(2) translate(0,-40); 
+    		opacity: 0; 
+    		-webkit-animation-timing-function: ease-in-out; 
+    		}
+    	100% { 
+    		-webkit-transform: scale(1) translate(0,0); 
+    		opacity: 1; 
+    		}
+    }*/
+
+    /* @group cards */
+
+    .icon{
+    	display:block;
+    	width: 34px;
+    	height: 34px;
+    	position: absolute;
+    	top: 10px;
+    	left: 10px;
+    	z-index: 4;
+    	background-repeat: no-repeat;
+    }
+    details summary{
+    	display: block;
+    	font-weight: bold;
+    	font-size: 23px;
+    	padding-bottom: 32px;
+    }
+    /* @group twitpic */
+
+    .twitpic .icon{
+    	background-image: url(/images/live/icon_pic.png);
+    }
+
+    .twitpic details{
+    	display: block;
+    	width:718px;
+    	height:82px;
+    	position: absolute;
+    	left: 0;
+    	z-index: 3;
+    	top: 372px;
+    }
+    .twitpic.txt details{
+    	background-color: #0c3265;
+    }
+    .twitpic details p.tweet_txt{
+    	float:left;
+    	width: 440px;
+    	color:#fff;
+    	line-height: 1.26em;
+    	font-size: 18px;
+    	padding-top: 18px;
+    	padding-left: 18px;
+    }
+    .twitpic details cite{
+    	display:block;
+    	float:right;
+    	width: 173px;
+    	background-color: #20bdca;
+    }
+    .twitpic details cite div{
+    	display: table-cell;
+    	height:82px;
+    	vertical-align:middle;
+    }
+    .twitpic details cite div p{
+    	display:block;
+    	float:right;
+    	font-size: 11px;
+    	max-width: 105px;
+    }
+    .twitpic details cite div p span{
+    	font-weight:bold;
+    }
+    .twitpic details cite div img{
+    	display: block;
+    	float:left;
+    	margin-left: 10px;
+    	width: 35px;
+    	height: 35px;
+    	margin-right: 10px;
+    }
+
+
+    /* @end */
+
+    /* @group tweet */
+    .tweet .icon{
+    	background-image: url(/images/live/icon_twitter.png);
+    }
+    .card.tweet{
+    	background-color: #f68928;
+    }
+    .tweet details > div{
+    	display:table-cell;
+    	width: 718px;
+    	height: 380px;
+    	vertical-align:middle;
+    	padding-top: 30px;
+    }
+    .tweet details > div p{
+    	display:block;
+    	width: 516px;
+    	margin: 0 auto;
+    	color:#fff;
+    	text-align: center;
+    	font: 37px/1.2em "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+    }
+    .tweet details cite{
+    	display:block;
+    	float:right;
+    	width: 173px;
+    	position: absolute;
+    	top: 371px;
+    	left: 5px;
+    }
+    .tweet details cite div{
+    	display: table-cell;
+    	height:82px;
+    	vertical-align:middle;
+    }
+    .tweet details cite div p{
+    	display:block;
+    	float:right;
+    	font-size: 11px;
+    	max-width: 105px;
+    }
+    .tweet details cite div p span{
+    	font-weight:bold;
+    }
+    .tweet details cite div img{
+    	display: block;
+    	float:left;
+    	margin-left: 10px;
+    	width: 48px;
+    	height: 48px;
+    	margin-right: 10px;
+    }
+    /* @end */
+
+    /* @group stats */
+
+    .stats{
+    	background-color: #0c3265;
+    }
+    .stats .icon{
+    	background-image: url(/images/live/icon_stat.png);
+    }
+    .stats details{
+    	display:block;
+    	width:516px;
+    	margin:0 auto;
+    	color:#fff;
+    	padding-top: 73px;
+    	text-align: center;
+    }
+    .stats details summary span{
+    	font-weight: bold;
+    	color: #ffc124;
+    }
+    .stats  p{
+    	display:block;
+    	width: 516px;
+    	margin: 0 auto;
+    	color:#fff;
+    	font: 37px/1.2em "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+    }
+
+
+    /* @end */
+
+    /* @group mood -- oh yeah, baby*/
+
+    .mood{
+    	background-color: #0c3265;
+    }
+    .mood .icon{
+    	background-image: url(../images/live/icon_happyface.png);
+    }
+    .mood details{
+    	display:block;
+    	width:516px;
+    	margin:0 auto;
+    	color:#fff;
+    	padding-top: 73px;
+    	text-align: center;
+    }
+    .mood details summary span{
+    	font-weight: bold;
+    	color: #ffc124;
+    }
+    .mood li:nth-child(odd){
+    	font-size: 20px;
+    	line-height: 1.1em;
+    	padding-bottom:10px;
+    }
+    .mood li:nth-child(even){
+    	font-size: 13px;
+    	font-weight: bold;
+    	padding-bottom: 30px;
+    }
+    /* @end */
+
+    /* @group popular */
+
+    .popular{
+    	background-color: #0c3265;
+    }
+    .popular .icon{
+    	background-image: url(../images/live/icon_heart.png);
+    }
+    .popular details{
+    	display:block;
+    	width:650px;
+    	margin:0 auto;
+    	color:#fff;
+    	padding-top: 73px;
+    	text-align: center;
+    }
+    .popular details summary span{
+    	font-weight: bold;
+    	color: #ffc124;
+    }
+    .popular section > div{
+    	display: table-cell;
+    	height: 301px;
+    	vertical-align: middle;
+    }
+    .popular section > div > div{
+    	display: inline-block;
+    	width: 345px;
+    	/*height: 301px;*/
+    	text-align: center;
+    	float: right;
+    	margin-left: 30px;
+    	padding-top: 34px;
+    }
+    .popular section img{
+    	float:left;
+    }
+    .popular section h2,
+    .popular section h3,
+    .popular section h4{
+    	font-weight: bold;
+    	font-size: 16px;
+    	line-height: 1.2em;
+    }
+    .popular li:nth-child(odd){
+    	font-size: 20px;
+    	line-height: 1.1em;
+    	padding-bottom:10px;
+    	padding-top: 30px;
+    }
+    .popular li:nth-child(even){
+    	font-size: 13px;
+    	font-weight: bold;
+    }
+    /* @end */
+
+    /* @group admin-menu */
+    #admin-menu {
+    	z-index: 1000;
+    	position: fixed; 
+    	bottom: 0px; 
+    	margin: 0 auto; 
+    	opacity: .8; 
+    	background: #000; 
+    	color: #FFF; 
+    	width: 11em; 
+    	padding: 1em;
+      display: none;
+    }
+    #admin-menu ul li a{
+    	color: #FFF; 
+    	font-weight: bold; 
+    	text-decoration: none; 
+    	font-size: 1em; 
+    	margin-bottom: .5em; 
+    	display: block;
+    }
+
+    /* @end */
+
+    /* @end */
+  </style>
+  
+  <%= javascript_include_tag 'sandbox/jquery' %>
+  <%= javascript_include_tag 'sandbox/debug' %>  
+  <%= javascript_include_tag 'sandbox/jclock' %>
+  
+  <script type="text/javascript">
+    // Calls function on $ if it is an existing piece of dom.
+    // $('foo.bar').exists(function(){$("#target").show();}) -> foo.bar will appear where foo.bar is present
+    // $('foo.baz').exists(function(){$("#target").show();}) -> foo.baz will not appear where foo.baz is not present
+    jQuery.fn.exists = function(func){if (this[0]) {if (func){func.apply(this, arguments);} else {return true;}} else {if (func){return this;} else {return false;}};};
+    
+    Admin = {}
+
+    Admin.controlShortcuts = function(){
+      $("#admin-menu").hide();
+    	var isCtrl = false; 
+    	$(document).keyup(function (e) { 
+    		if(e.which == 17) isCtrl=false; 
+    	}).keydown(function (e) { 
+    		if(e.which == 17){ isCtrl=true; }
+    		if((e.which == 72 || e.which == 77) && isCtrl == true) { // 72 = Menu - M; 77 = Hide - H
+    			$("#admin-menu").toggle();
+    			return false; 
+    		};	
+    	});
+    };
+
+    $(function(){
+    	$("#admin-menu").exists(Admin.controlShortcuts);
+    });
+
+    //the vars
+    var win_h; var main_w; var li_count; var li_increment; var target_y; var target_x; var ct;
+    var count = 1.0; 
+    var aside_w = $('aside').width(); 
+    var $win = $(window); 
+    var $purgatory = $('#hold');
+    var $section_main = $('section#main'); 
+    var $grade_li = $('aside .grade_b li');
+    var $section_article = $('section#main article'); 
+    var $card = $('section.card-wrapper');
+
+    //the functions
+    //calculate the size of the main section
+    function setTargetMainSectionSize(){
+      win_h = $win.height();
+      main_w = $win.width()-aside_w;
+      $section_main.css({'display': 'inline-block', 'height': win_h, 'width': main_w });
+      $section_article.css({'height': win_h, 'width': main_w });
+    };
+
+    //decrease opacity of .grade_b lis incrementally
+    function opacitizeLis(){
+      li_count = $grade_li.length; //will there be more than 6 of these? maybe bind to live?
+      li_increment = 0.75/(li_count-1); //min opacity is 0.25
+
+      for(var i=1; i<li_count; i++){
+        count -= li_increment;
+        $('aside .grade_b li:eq('+i+')').css({'opacity': count});
+      }
+    };
+
+    //calculate the offset of the cardwrapper
+    function idealArticleOffset(){
+      offset = $card.offset();
+      target_y = parseFloat(offset.top);
+      target_x = parseFloat(offset.left);
+    };
+
+    //iterate over items and add/remove classes appropriately
+    //!currently an infinite loop
+    function go($items){
+      if(runonce == true){
+        $r.removeClass('incoming').addClass('outgoing');
+      }
+      $r = $items.eq(ct);
+      $r.css({'position': 'absolute', 'top':  target_y, 'left': target_x }).removeClass('hidden').removeClass('outgoing').addClass('incoming');        
+      if(ct == ($items.size() - 1)){
+        ct = 0;
+      } else {
+        ct++;
+      }
+      runonce = true;
+      setTimeout("go($items, runonce)", 5000);
+    };
+
+    //append data to div, set vars, call go()
+    function insertAndAnimate(data){
+      $purgatory.append(data);
+      $items = $purgatory.find('.card');
+      ct = 0;
+      runonce = false;
+      go($items);
+    };
+
+    //binds and calls
+    $win.bind('load resize', function(){
+    	setTargetMainSectionSize();
+      // idealArticleOffset();
+    });
+
+    opacitizeLis();
+
+    function nextCard() {
+    	console.log('Hello from nextCard()!');
+
+    	$.ajax({
+    		url: '/stream/show',
+    		success: function(d) {
+    			insertAndAnimate(d);
+    		}
+    	})
+    };
+
+    function addClickHandlers() {
+    	$('#next-card').click(function() { 
+    		nextCard();
+    	})
+    };
+
+     //wait for everything to load to avoid race condition
+    $win.load(function(){
+    	addClickHandlers();
+      // $.ajax({
+      //   url:'/live/posts',
+      //   success: function(d){
+      //     insertAndAnimate(d);
+      //   }
+      // });
+
+    });
+    
+    // $(function(){
+    //   $("section#main time").jclock();
+    // })
+  </script>
+</head>
+<body>
+  <!-- Target size 1280 x 720 -->    
+  <aside class="clearfix">
+    <header></header>
+    <dl>
+      <dt class="grade_a">LOREM IPSUM</dt>
+      <dd class="grade_a">
+        <p>
+          &ldquo;Already over 330 Best of NeoCon entries and still counting. Nearly 5000 products added to MyNeoCon. Looks like business is back!&rdquo;
+        </p>
+        <span>20 Minutes Ago</span>
+      </dd>
+
+      <dt class="grade_b">TRENDING TOPICS</dt>
+      <dd class="grade_b">
+        <ul>
+          <li>elevators</li>
+          <li>rusysupov</li>
+          <li>bathrooms</li>
+          <li>designer pages</li>
+          <li>chair</li>
+          <li>lighting</li>
+        </ul>
+      </dd>
+
+      <dt class="grade_c">MOST POPULAR EXHIBITORS</dt>
+      <dd class="grade_c">
+        <ul>
+          <li>
+            <img src="/images/live/heller.jpg" alt="" />
+          </li>
+          <li>
+            <img src="/images/live/heller.jpg" alt="" />
+          </li>
+          <li>
+            <img src="/images/live/heller.jpg" alt="" />
+          </li>
+          <li>
+            <img src="/images/live/heller.jpg" alt="" />
+          </li>
+        </ul>
+      </dd>
+    </dl>
+  </aside>
+    
+  <section id="main">
+    <article>
+      <time>Tues <span>June 16</span> 10:02Am</time>
+      <section class="card-wrapper">
+        <div class="card" style="background-color: #fff"> I have stuff in me and i'm a card</div>
+      </section>
+    </article>
+  </section>
+    
+  <section id="power">
+  </section>
+    
+  <section id="hold"></section> 	
+
+  <div id="admin-menu">
+	  <ul>
+			<li><a href="#" id="trends">Trending Words</a></li>
+			<li><a href="#" id="moods">Moods</a></li>
+			<li><a href="#" id="test">Load Test Data</a></li>
+	  </ul>
+	</div>
+	
+</body>
+</html>

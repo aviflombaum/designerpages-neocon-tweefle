@@ -1,0 +1,22 @@
+<li class="clearfix person-<%= person.id -%>">
+	<% form_for :person, person, {:url => person_path(person), :html => {:method => "PUT", :class => "person"}} do |f| -%>
+		<fieldset>
+			<%= link_to image_tag((person.twitter_profile_image_url || ""), :alt => (person.twitter_user_name || ""), :width => 48, :height => 48), (person.twitter_profile_url || "") %>
+			
+			<p>
+				<%= link_to person.twitter_user_name, person_path(person) -%>
+				<em class="sent"><%= person.sent_tweets_count -%></em>
+				<em class="received"><%= person.received_tweets_count -%></em>
+				<em class="approved"><%= person.approved_tweets_count -%></em>
+				<em class="spam"><%= person.spam_tweets_count -%></em>
+				<select name="person[status]" id="person_<%= person.id -%>_status">
+					<% Person::StatusHash.each do |name, value| -%>
+						<option value="<%= value -%>" <%= "selected=\"selected\"" if person.status == value -%>><%= name.to_s.capitalize -%></option>
+					<% end -%>
+				</select>
+			</p>
+			
+			<input type="submit" />
+		</fieldset>
+	<% end -%>
+</li>

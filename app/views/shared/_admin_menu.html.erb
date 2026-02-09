@@ -1,0 +1,9 @@
+<div id="admin_menu">
+	<ul>
+		<li><%= link_to "Moderate", moderate_tweets_path -%> -</li>
+		<li><%= link_to "Canned", moderate_canned_tweets_path -%> -</li>
+		<li><%= link_to "People", people_path -%> -</li>
+		<li><%= link_to "Tweets", tweets_path -%> -</li>
+	</ul>
+	<div id="loading" style="display: none; position: fixed; right: 0; top: 0; font-size: 1.6em; font-weight: bold; padding: .6em">Sending...</div>
+</div>

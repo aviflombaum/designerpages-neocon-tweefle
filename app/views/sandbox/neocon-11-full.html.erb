@@ -1,0 +1,215 @@
+<html>
+<head>
+	<title>NeoCon Live</title>
+	<style>
+	body,div,dl,dt,dd,ul,ol,li,h1,h2,h3,h4,h5,h6,pre,form,fieldset,input,textarea,p,blockquote,th,td { 
+		margin:0;
+		padding:0;
+	}
+	table {
+		border-collapse:collapse;
+		border-spacing:0;
+	}
+	fieldset,img { 
+		border:0;
+	}
+	address,caption,cite,code,dfn,em,strong,th,var {
+		font-style:normal;
+		font-weight:normal;
+	}
+	ol,ul {
+		list-style:none;
+	}
+	caption,th {
+		text-align:left;
+	}
+	h1,h2,h3,h4,h5,h6 {
+		font-size:100%;
+		font-weight:normal;
+	}
+	q:before,q:after {
+		content:'';
+	}
+	abbr,acronym { border:0;
+	}
+		body {
+			padding:0;
+			margin:0;
+			font-family: "helvetica Neue", helvetica, arial, sans-serif;
+			color: white;
+			background: -webkit-gradient(linear, left top, left bottom, from(#5c8ab7), to(#76a3d1));			
+		}
+		h1 { font-family: "Rockwell"; font-size: 72px; color: #0c3265; text-shadow: 0px 1px 0px rgba(255,255,255,.3); }
+		h2 { font-family: "Rockwell"; letter-spacing: .05em; font-size: 22px; text-shadow: 0px 1px 0px rgba(0,0,0,.05); font-weight: 600; margin-bottom: 16px; }
+		h5 { font-weight: bold; text-transform: uppercase; color: rgba(255,255,255,.8); }
+		hr { margin: 40px 0; height: 1px; border:none; background:rgba(0,0,0,.2); border-bottom: 1px solid rgba(255,255,255,.6); }
+		
+		.sidebar { position: absolute; top: 0; left: 0; z-index: 1; height: 640px; width: 330px; padding: 40px 80px 40px 40px; background: url(/images/live/sidebar-bg.png) top left no-repeat; font-family: "Helvetica Neue", Zapfino; font-weight: 100; letter-spacing: .07em; font-size: 18px; line-height: 24px; }
+		.sponsors:after, .trending:after {clear:both;display:block;visibility:hidden;overflow:hidden;height:0 !important;line-height:0;font-size:xx-large;content:" x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x ";}
+		.trending li, .sponsors li { list-style-type: none; width: 50%; float: left; }
+		.sponsors h3 { font-family: "Rockwell"; text-transform: uppercase; font-weight: 600; font-size: 12px; }
+		.sponsors .planar { margin-left: -8px; }
+		.main { position: absolute; top: 0; left: 410px; z-index: 0; background: -webkit-gradient(linear, left top, left bottom, from(#5c8ab7), to(#76a3d1)); width: 1510px; height: 720px; overflow: hidden; }
+		.content { background: url('/images/live/tweet-bg.png') no-repeat center top; color: white; width: 1180px; height: 613px; top: 86px; position: absolute; }
+		.content.trend { background: url('/images/live/trend-bg.png') no-repeat center bottom; height: 590px; }
+		.content[data-state="prev"] { left: -1065px; opacity: .7; }
+		.content[data-state="current"] { left: 165px; opacity: 1;}
+		.content[data-state="next"] { left: 1395px; opacity: .7; }
+		.content[data-state="staged"] { left: 2625px; }
+		.content-inner { display: table; height: 498px; width: 1179px; padding: 16px; margin-bottom: 8px; }
+		.centered-text { display: table-cell; vertical-align:middle; }
+		.author { position: absolute; top: 538px; left: 188px; width: 800px; }
+		.author .author-image { float: left; margin-right: 20px; border: 5px solid #ddd; }
+		.author h1 { padding-top: 12px; }
+		.content.single .centered-text { font-size: 54px; line-height: 60px; font-weight: 200; color: #0c3265; text-shadow: 0px 0px 5px rgba(0,0,0,.2); padding: 48px; }
+		.content.photo .centered-text { font-size: 24px; line-height: 28px; font-weight: 200; color: #0c3265; text-shadow: 0px 0px 5px rgba(0,0,0,.2); padding: 16px; }
+		.content.trend .trend-header { height: 57px; font-size: 34px; font-family: "rockwell"; text-transform: uppercase; text-align: center; padding-top: 16px; text-shadow: 0px 0px 5px rgba(255,255,255,.4);	}
+		.content.trend .tweet { width: 100%; height: 178px; position: relative; }
+		.content.trend .tweet .tweet-inner { width: 752px; height: 124px; padding: 24px 40px; display: table; font-size: 24px; color: #0c3265; text-shadow: 0px 0px 5px rgba(0,0,0,.2); line-height: 32px; }
+		.content.trend .tweet .author { left: 830px; top: 14px; }
+		.content.trend .tweet .author img { height: 50px; width: 50px; border-width: 3px; margin-right: 12px; }
+		.content.trend .tweet .author h1 { font-size: 24px; line-height: 24px; padding-top: 8px;  }
+		.content.trend .tweet .author h5 { font-size: 14px; line-height: 14px; }
+		
+		body.full { height: 100%; }
+		body.full .main { height: 100%; }
+		body.full .main .content { top: 190px; }
+		body.full .sidebar { height: 100%; width: 410px; padding-right: 40px; padding-top: 210px; -webkit-box-sizing: border-box;  -webkit-box-shadow: 0px 0px 10px rgba(0,0,0,.5); background: -webkit-gradient(linear, left top, left bottom, from(#76a3d1), to(#5c8ab7));  }
+	</style>
+	<%= javascript_include_tag 'sandbox/jquery' %>
+  <%= javascript_include_tag 'sandbox/debug' %>  	
+	<script>
+	loop = function(){setTimeout(goToNext, 3000)}
+	jQuery.fn.exists = function(func){if (this[0]) {if (func){func.apply(this, arguments);} else {return true;}} else {if (func){return this;} else {return false;}};};
+	
+	$(function() {
+		$purgatory = $('#hold');
+		total_count = 0;
+		
+		setTimeout(function(){
+			$.ajax({
+				url: '/sandbox/tweets?limit=20',
+      	dataType: 'json',
+      	success: function(json){
+			    for (var i = 0; i < json.tweets_html.length; i++) {
+	        	if (!($("#"+$(json.tweets_html[i]).attr("id")).exists())){
+	          	$purgatory.append(json.tweets_html[i]);
+	          } else{
+	          	debug.log($(json.tweets_html[i]).attr("id") + "already exists", $("#"+$(json.tweets_html[i]).attr("id")))
+	          };
+	        };				
+					$($("div.content", $purgatory)[0]).attr('data-state', 'prev').detach().appendTo(".main");
+					$($("div.content", $purgatory)[1]).attr('data-state', 'current').detach().appendTo(".main");
+					$($("div.content", $purgatory)[2]).attr('data-state', 'next').detach().appendTo(".main");
+					$($("div.content", $purgatory)[3]).attr('data-state', 'staged').detach().appendTo(".main");
+				}
+			});
+			// loadTweet();
+			setTimeout(function(){goToNext()}, 1000)
+		}, 100)
+	});
+	
+	setupNext = function(){
+		nextTweet = $("div.content", $purgatory)[0];
+
+		// last_tweet_id2 = $("div.content[data-state=prev]").attr("id").replace("tweet_", "")
+		last_tweet_id = $(".main div.content:first").attr("id").replace("tweet_", "")
+		// debug.log("l:", last_tweet_id, "t:", last_tweet_id2)
+		
+		debug.log("next tweet is "+ $(nextTweet).attr("id").replace("tweet_", "")+" last tweet is "+ last_tweet_id)
+		$(nextTweet).attr('data-state', 'staged').detach().appendTo(".main");
+		if (($("div.content", $purgatory).length <= 1) || total_count >= 60){
+			window.location = window.location.href;
+		} else
+		if ($("div.content", $purgatory).length <= 4){
+			debug.log("loading more tweets because purgatory is "+ $("div.content", $purgatory).length)
+			loadTweets(last_tweet_id);
+		};
+		
+		setTimeout(function(){goToNext()}, 6000)
+	}
+	
+	goToNext = function() {
+		// createTweet();
+		// loadTweet();
+		total_count += 1;
+		$('.main .content').each(function() {
+			$(this).animate({ 'left':'+=30px'}, 200, function() {
+				$(this).animate({ 'left':'-=1250px' }, 500, function() { 
+					state = $(this).attr('data-state');
+					if(state == 'staged') {
+						$(this).attr('data-state', 'next');
+					} else if(state == 'next') {
+						$(this).animate({ 'opacity':'1'}, 200, function() {
+							$(this).attr('data-state', 'current');
+						});
+					} else if(state == 'current') {
+						$(this).animate({ 'opacity':'.7'}, 200, function() {
+							$(this).attr('data-state', 'prev');
+						});
+					} else {
+						$(this).remove();
+					}
+				});
+			});
+		});
+		setupNext();
+	};
+	
+	loadTweets = function(tweet_id) {
+		tweet_id = tweet_id || ''
+		$.ajax({
+			url: '/sandbox/tweets?limit=20&last_twitter_tweet_id='+tweet_id,
+    	dataType: 'json',
+    	success: function(json){
+				// debug.log(json)
+		    for (var i = 0; i < json.tweets_html.length; i++) {
+        	if (!($("#"+$(json.tweets_html[i]).attr("id")).exists())){
+						debug.log("adding "+ $(json.tweets_html[i]).attr("id") + "to purgatory")
+          	$purgatory.append(json.tweets_html[i]);
+          } else{
+          	debug.log($(json.tweets_html[i]).attr("id") + "already exists", $("#"+$(json.tweets_html[i]).attr("id")))
+          };
+        };				
+			}
+		});
+	};
+	
+	</script>
+</head>
+<body class="full">
+	<div class="sidebar">
+		<img class="logo" src="/images/live/logo.png">
+		<hr />
+		<h2>Tweet &ldquo;#NeoCon11&rdquo;</h2>
+		<p>Just tweet with &ldquo;#NeoCon11&rdquo; and you&rsquo;ll see your content on this very display. So get involved, take some awesome pictures, and be social!</p>
+		<hr />
+		<h2>Trending Topics</h2>
+		<ul class="trending">
+			<li>Elevators</li>
+			<li>Excitement</li>
+			<li>Bathrooms</li>
+			<li>Designer Pages</li>
+			<li>Chair</li>
+			<li>Lighting</li>
+		</ul>
+		<hr />
+		<ul class="sponsors">
+			<li>
+				<h3>Sponsored by</h3>
+				<img class="planar" src="/images/live/planar.png" />
+			</li>
+			<li>
+				<h3>Powered by</h3>
+				<img src="/images/live/dp.png">
+			</li>
+		</ul>
+	</div>
+	<div class="main">
+		
+	</div>
+	
+	<div id="hold" style="display: none">
+	</div>
+</body>
+</html>

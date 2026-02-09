@@ -1,0 +1,136 @@
+.tweet {
+	position:fixed;
+ 	margin:0px auto;
+ 	min-width:8em;
+ 	max-width:47.8em; /* based on image dimensions - not quite consistent with drip styles yet */
+ 	color:#fff;
+ 	margin-left:2.8em; /* default, width of left corner */
+	width: 100%;
+	z-index: 10;
+}
+.wrapper:after {
+    content: "."; 
+    display: block; 
+    height: 0; 
+    clear: both; 
+    visibility: hidden;
+}
+.tweet .content{
+	font-size: 1.6em;
+	margin-top: .4em;
+}
+.tweet .content img{
+	float: right;
+	margin-top: .6em;
+	padding-left: .2em;
+	display: block;
+}
+.off, .done {
+	visibility: hidden;
+}
+
+.tweet .corners,
+.tweet .t,
+.tweet .b,
+.tweet .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-blue.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.tweet small {color: #BBEEFF; font-size: 1em; display: block; margin-top: .8em;}
+
+.purple .corners,
+.purple .t,
+.purple .b,
+.purple .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-purple.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.purple small{color: #e084d2;}
+
+.orange .corners,
+.orange .t,
+.orange .b,
+.orange .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-orange.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.orange small{color: #fff;}
+.darkblue .corners,
+.darkblue .t,
+.darkblue .b,
+.darkblue .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-darkblue.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.darkblue small{color: #4ea0ba;}
+
+.green .corners,
+.green .t,
+.green .b,
+.green .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-green.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.green small{color: #51ffb7;}
+
+.red .corners,
+.red .t,
+.red .b,
+.red .b div {
+ background:transparent url(/images/interface/backgrounds/tweet-background-red.png) no-repeat top right;
+/* _background-image:url(/images/interface/backgrounds/tweet-background.gif); */
+}
+.red small{color: #ff7079;}
+
+.tweet .corners {
+ position:relative;
+ /* zoom:1;_overflow-y:hidden; */	
+ padding:.4em 2.8em 0 0;
+}
+.tweet .t {
+ /* top+left vertical slice */
+ position:absolute;
+ left:0px;
+ top:0px;
+ width:2.8em; /* top slice width */
+ margin-left:-2.8em;
+ height:100%;
+ /*	_height:1600px; arbitrary long height, IE 6 */
+ background-position:top left;
+}
+.tweet .b {
+ /* bottom */
+ position:relative;
+ width:100%;
+}
+.tweet .b,
+.tweet .b div {
+ height:2.8em; /* height of bottom cap/shade */
+}
+.tweet .b {
+ background-position:bottom right;
+}
+.tweet .b div {
+ position:relative;
+ width:2.8em; /* bottom corner width */
+ margin-left:-2.8em;
+ background-position:bottom left;
+}
+.tweet .wrapper {
+ /* extra content protector - preventing vertical overflow (past background) */
+ position:static;
+ max-height:100em;
+ /*overflow:auto;*/ /* note that overflow:auto causes a rather annoying redraw "lag" in Firefox 2, and may degrade performance. Might be worth trying without if you aren't worried about height/overflow issues. */
+}
+.tweet p {
+ margin:0px; /* margins will blow out backgrounds, leaving whitespace. */
+ padding:0.8em 0px 0.5em 0px;
+ line-height: 1.2em;
+}
+.tweet .boy-avatar{width: 13em; height: 9.6em; background: url(/images/copy/stream/boy-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .neocon-avatar{width: 18em; height: 6.6em; background: url(/images/copy/stream/neocon-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .man-avatar{width: 10em; height: 8.4em; background: url(/images/copy/stream/man-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .dude-avatar{width: 10em; height: 10.3em; background: url(/images/copy/stream/dude-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .designerpages-avatar{width: 11.5em; height: 8.5em; background: url(/images/copy/stream/designerpages-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .woman-avatar{width: 10em; height: 9.4em; background: url(/images/copy/stream/woman-avatar.png) no-repeat; margin-left: 4em;}
+.tweet .arconas-avatar{width: 18em; height: 6.7em; background: url(/images/copy/stream/arconas-avatar.png) no-repeat; margin-left: 4em;}

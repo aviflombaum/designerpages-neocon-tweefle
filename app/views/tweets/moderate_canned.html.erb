@@ -1,0 +1,69 @@
+<script type="text/javascript">
+successTweetUpdate = function(response){
+	// if (console) console.log("successTweetUpdate", response, this);
+	$('#tweet_'+response.tweet.id).replaceWith(response.moderate_tweet_html);
+	Activate($("#tweet_"+response.tweet.id));
+};
+
+Activate = function($tweet){
+	$tweet.find("form.tweet textarea.inline-edit").hover(function(){
+		if ($(this).attr("class") == "inline-edit"){$(this).attr("class", "inline-edit hover")}
+	}, function(){
+		$(this).removeClass("hover")
+	}).focus(function(){
+		$(this).attr("class", "inline-edit edit")
+	}).blur(function(){
+		$(this).attr("class", "inline-edit")
+	}).mouseout(function(){
+		$(this).removeClass("hover")
+	});
+	
+	$tweet.find("form.tweet").ajaxForm({success: successTweetUpdate});
+};
+
+errorAjax = function (xmlHttpRequest, textStatus, errorThrown) {
+	alert("Whoops, there was an error, sorry, try again?");
+	// if (console) {console.log("errorAjax", xmlHttpRequest, textStatus, errorThrown, this)}
+};
+
+beforeAjax = function(xmlHttpRequest){
+	// if (console) console.log("beforeAjax", xmlHttpRequest, this);
+	$("#loading").show();
+}; 
+
+completeAjax = function (xmlHttpRequest, textStatus) {
+ // if (console) console.log("completeAjax",xmlHttpRequest, textStatus, this)
+	$("#loading").hide();
+};
+
+$.ajaxSetup({dataType: 'json', error: errorAjax, complete: completeAjax, beforeSend: beforeAjax});
+
+$(function() {
+	
+	$("form.tweet textarea.inline-edit").hover(function(){
+		if ($(this).attr("class") == "inline-edit"){$(this).attr("class", "inline-edit hover")}
+	}, function(){
+		$(this).removeClass("hover")
+	}).focus(function(){
+		$(this).attr("class", "inline-edit edit")
+	}).blur(function(){
+		$(this).attr("class", "inline-edit")
+	}).mouseout(function(){
+		$(this).removeClass("hover")
+	});
+	$("form.tweet").ajaxForm({success: successTweetUpdate});
+
+});
+</script>
+
+<%= render :partial => 'shared/admin_menu' -%>
+
+<% pagination = will_paginate @tweets %>
+<%= pagination %>
+
+<ol>
+	<% for tweet in @tweets %>
+		<%= render :partial => 'tweets/moderate_tweet', :locals => {:tweet => tweet} -%>
+	<% end %>
+</ol>
+<%= pagination %>

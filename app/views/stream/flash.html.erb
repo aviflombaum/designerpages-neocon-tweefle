@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Language" content="en" />
+	<meta http-equiv="refresh" content="900">
+	
+	<%= javascript_include_tag 'lib/jquery-1.3.2.js', 'lib/swfobject' %>
+
+
+  <title>#NeoCon</title>
+
+    <!-- Write Flash -->
+  <script language="javascript" type="text/javascript">
+	var url												= '/flash/stream.swf';
+	var expressInstallURL								= '/flash/expressInstall.swf';
+  var flashvars 										= {};
+	// Local
+	<% if Rails.env.development? %>
+	flashvars.baseURL									= '/' // 'http://localhost/Clients/RusYusupov/001-TwitterFullscreenApplication/Web/';
+	<% elsif Rails.env.production? %>
+	flashvars.baseURL									= 'http://tweefle.neocon.designerpages.com/' // 'http://localhost/Clients/RusYusupov/001-TwitterFullscreenApplication/Web/';
+	<% end %>		
+	flashvars.twitter 								= 'stream/feed.xml';
+	flashvars.screen_id									= "<%= params[:screen_id] -%>";
+	flashvars.limit											= "<%= params[:limit] -%>"
+	// flashvars.web 											= 'true'
+	// Stage
+	//flashvars.baseURL									= 'http://stage.pixelbacon.com/CommercialPop/001-TwitterFullscreenApplication/';
+	var params 											= {};
+	params.wmode 										= "gpu";
+	params.quality										= 'high' //'autoHigh';
+	params.menu 										= "false";
+	params.scale 										= "noscale";
+	params.salign 										= "tl";
+	params.swliveconnect 								= "true";
+	params.allowFullscreen 								= "true";
+	params.allowScriptAccess 							= "always";
+	params.allowNetworking 								= "all";
+	var attributes 										= {};
+	flashID					 							= "cp_twitter";
+	attributes.id			 							= "cp_twitter";
+	attributes.name 									= "cp_twitter";
+	swfobject.embedSWF(url, 'flash', "100%", "100%", "9.0.28", expressInstallURL, flashvars, params, attributes);
+	$(function(){
+		// setTimeout(function(){window.location.reload();}, 600000) 
+	});
+  </script>
+	<style>
+	html
+	{
+		overflow:			hidden;
+	}
+	html, body, #flash, #flashContent
+	{
+		margin:				0;
+		padding:			0;
+		height: 			100%;
+		background-color: 	#000;
+		
+	}
+	#flash 
+	{
+		min-width:			900px;
+		min-height:			600px;
+		margin-bottom:		100px;
+	}
+	</style>
+</head>
+<body>
+  <div id='flashContent'><div id='flash'>My flash content goes here</div></div>
+	<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+	</script>
+	<script type="text/javascript">
+	try {
+	var pageTracker = _gat._getTracker("UA-230918-18");
+	pageTracker._trackPageview();
+	} catch(err) {}</script>
+</body>
+</html>

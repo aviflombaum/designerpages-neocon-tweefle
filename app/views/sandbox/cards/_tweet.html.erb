@@ -1,0 +1,24 @@
+<% if tweet.images.present? -%>
+<div id="tweet_<%= tweet.twitter_tweet_id -%>"  class="content photo new card">
+	<div class="content-inner">
+		<div class="centered-text"><%= clean_tweet_text(tweet) -%></div>
+		<%= image_tag tweet.images.first.public_filename(:stream_cropped), :class => 'content-image' -%>
+	</div>
+	<div class="author">
+		<img class="author-image" src="<%= tweet.from_twitter_user_profile_image_url %>" style="height: 100px; width:100px">
+		<h1><%= tweet.from_twitter_user_name -%></h1>
+		<h5><%= time_ago_in_words(tweet.tweeted_at) -%> Ago</h5>
+	</div>
+</div>
+<% else %>
+<div id="tweet_<%= tweet.twitter_tweet_id -%>"  class="content single">
+	<div class="content-inner">
+		<div class="centered-text"><%= clean_tweet_text(tweet) -%></div>
+	</div>
+	<div class="author">
+		<img class="author-image" src="<%= tweet.from_twitter_user_profile_image_url %>" style="height: 100px; width:100px">
+		<h1><%= tweet.from_twitter_user_name -%></h1>
+		<h5><%= time_ago_in_words(tweet.tweeted_at) -%> Ago</h5>
+	</div>
+</div>
+<% end %>

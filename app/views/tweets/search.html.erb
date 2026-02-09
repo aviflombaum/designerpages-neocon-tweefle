@@ -1,0 +1,105 @@
+<script type="text/javascript">
+confirmPersonChange = function(data, $form, options){
+	name = $form.find("img").attr("alt")
+	status = $form.find("option:selected").text()
+	return confirm('Are you sure you want to set '+ name +' to '+ status) ? true : false
+};
+
+successPersonChange = function(response){
+	// if (console) console.log("successPersonChange",response, this);	
+	if (!(response.person.status == 0)){ // Has been moderated, remove their tweets}
+		$("li.person-"+ response.person.id).highlightFade().slideUp({speed:'slow',complete:function() { $(this).remove(); }});
+	};
+};
+
+successTweetUpdate = function(response){
+	// if (console) console.log("successTweetUpdate", response, this);
+	if (response.actions.remove){
+		$('#tweet_'+response.tweet.id).highlightFade().slideUp({speed:'slow',complete:function() { $(this).remove(); }});
+	} else { // Update the Tweet Row
+		$('#tweet_'+response.tweet.id).replaceWith(response.moderate_tweet_html);
+		Activate($("#tweet_"+response.tweet.id));
+	};
+};
+
+Activate = function($tweet){
+	$tweet.find("form.person").ajaxForm({beforeSubmit: confirmPersonChange, success: successPersonChange});
+	$tweet.find("form.person select").change(function(){$(this).parents("form.person").submit()});
+	
+	$tweet.find("form.tweet textarea.inline-edit").hover(function(){
+		if ($(this).attr("class") == "inline-edit"){$(this).attr("class", "inline-edit hover")}
+	}, function(){
+		$(this).removeClass("hover")
+	}).focus(function(){
+		$(this).attr("class", "inline-edit edit")
+	}).blur(function(){
+		$(this).attr("class", "inline-edit")
+	}).mouseout(function(){
+		$(this).removeClass("hover")
+	});
+	
+	$tweet.find("form.tweet").ajaxForm({success: successTweetUpdate});
+	$tweet.find("form.images").ajaxForm({success: successImageUpdate});
+}
+
+successImageUpdate = function(response){
+	// console.log("successImageUpdate", response, this);
+}
+
+successTweetTumble = function(response){
+	$('li#tweet_' + response.tweet.id + ' > form.tumblr > button').hide()	
+}
+
+errorAjax = function (xmlHttpRequest, textStatus, errorThrown) {
+	alert("Whoops, there was an error, sorry, try again?");
+	// if (console) {console.log("errorAjax", xmlHttpRequest, textStatus, errorThrown, this)}
+}
+
+beforeAjax = function(xmlHttpRequest){
+	// if (console) console.log("beforeAjax", xmlHttpRequest, this);
+	$("#loading").show();
+};
+
+completeAjax = function (xmlHttpRequest, textStatus) {
+ // if (console) console.log("completeAjax",xmlHttpRequest, textStatus, this)
+	$("#loading").hide();
+};
+
+$.ajaxSetup({dataType: 'json', error: errorAjax, complete: completeAjax, beforeSend: beforeAjax})
+
+$(function() {
+	$("form.person").ajaxForm({beforeSubmit: confirmPersonChange, success: successPersonChange});
+	$("form.person select").change(function(){$(this).parents("form.person").submit()});
+	
+	$("form.tweet textarea.inline-edit").hover(function(){
+		if ($(this).attr("class") == "inline-edit"){$(this).attr("class", "inline-edit hover")}
+	}, function(){
+		$(this).removeClass("hover")
+	}).focus(function(){
+		$(this).attr("class", "inline-edit edit")
+	}).blur(function(){
+		$(this).attr("class", "inline-edit")
+	}).mouseout(function(){
+		$(this).removeClass("hover")
+	});
+	$("form.tweet").ajaxForm({success: successTweetUpdate});
+
+	$("form.images").ajaxForm({success: successImageUpdate});
+	
+	$("form.tumblr").ajaxForm({success: successTweetTumble});
+});
+</script>
+
+<%= render :partial => 'shared/admin_menu' -%>
+
+<% pagination = will_paginate @tweets %>
+<%= pagination %>
+
+<div id="loading" style="display: none; position: fixed; right: 0; top: 0; font-size: 1.6em; font-weight: bold; padding: .6em">Sending...</div>
+
+<ol>
+	<% for tweet in @tweets %>
+		<%= render :partial => 'tweets/moderate_tweet', :locals => {:tweet => tweet} -%>
+	<% end %>
+</ol>
+<%= pagination %>

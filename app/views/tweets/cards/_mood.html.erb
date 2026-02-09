@@ -1,0 +1,12 @@
+<div id="stub4" class="card mood hidden">
+  <section class="icon"></section>
+  <details>
+    <summary>What makes us <span><%= mood[:mood] -%></span></summary>
+    <ul>
+			<%- mood[:tweets].first(3).each do |tweet| -%>
+      	<li>&ldquo;<%= tweet[:processed_tweet_text] -%>&rdquo;</li>
+      	<li>Posted <%= distance_of_time_in_words(DateTime.parse(tweet[:tweeted_at].to_s), Time.now) -%> ago by <%= tweet[:from_twitter_user_name] -%></li>
+			<%- end -%>
+    </ul> 
+  </details>
+</div>

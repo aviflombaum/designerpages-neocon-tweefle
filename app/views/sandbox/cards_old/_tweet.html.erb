@@ -1,0 +1,34 @@
+<% if tweet.images.present? -%>
+<div id="tweet_<%= tweet.twitter_tweet_id -%>" class="card twitpic txt hidden new">
+  <%= image_tag tweet.images.first.public_filename(:stream_cropped) -%>
+  <section class="icon"></section>
+  <details>
+    <cite>
+      <div>
+        <p><span>By <%= tweet.from_twitter_user_name -%></span><br/>
+          <%= time_ago_in_words(tweet.tweeted_at) -%> ago
+        </p>
+        <img src="<%= tweet.from_twitter_user_profile_image_url %>" alt="" />
+      </div>  
+    </cite>
+    <p class="tweet_txt"><%= clean_tweet_text(tweet) -%></p>  
+  </details>
+</div>
+<% else %>
+<div id="tweet_<%= tweet.twitter_tweet_id -%>" class="card tweet hidden new">
+  <section class="icon"></section>
+  <details>
+    <cite>
+      <div>
+        <p><span>By <%= tweet.from_twitter_user_name -%></span><br/>
+          <%= time_ago_in_words(tweet.tweeted_at) -%> ago
+        </p>
+        <img src="<%= tweet.from_twitter_user_profile_image_url %>" alt="" />
+      </div>  
+    </cite>
+    <div>
+      <p><%= clean_tweet_text(tweet) -%></p> <!-- &ldquo; &rdquo; -->
+    </div> 
+  </details>
+</div>
+<% end -%>

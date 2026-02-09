@@ -1,0 +1,225 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Content-Language" content="en" />
+
+	<%= javascript_include_tag 'lib/jquery-1.3.2.js', 'lib/swfobject' %>
+		
+  <%= stylesheet_link_tag 'application' -%>
+
+  <title>#NeoCon</title>
+	<style>
+	body{
+		background: #e6e6e4 url(/images/interface/backgrounds/site-background.gif) repeat-y;
+	}
+	#wrapper {
+		width: 98em;
+		margin: 0 auto;
+	}
+	h1{
+		color: #53c0f2;
+		margin: .6em 0 0 0;
+		font-size: 4em;
+		font-family: Helvetica, Arial, sans-serif;
+		width: 100%;
+		text-align: center;
+	}
+	h2{
+		color: #919191;
+		margin: .2em auto;
+		font-size: 1.8em;
+		font-family: Helvetica, Arial, sans-serif;
+		width: 100%;
+		text-align: center;		
+		text-transform: capitalize;
+	}
+	h3{
+		font-size: 2.6em;
+		color: #53c0f2;		
+		font-family: Helvetica, Arial, sans-serif;		
+		padding: .9em .9em .2em .9em;
+	}
+	strong {
+		font-size: 2em;
+		font-family: arial;
+		color: #7f7f7f;
+		padding: .6em .9em .6em 1.2em;
+		display: block;
+	}
+	p {
+		font-size: 1.4em;
+		font-family: arial;
+		color: #666666;
+		padding: .6em .9em .6em 1.7em;
+		line-height: 1.2em;
+		
+	}
+	a{
+		color: #c71616;
+		font-size: 1.2em;
+		font-weight: bold;
+		display: block;
+		padding: .6em .9em .6em 1.9em;
+		font-family: arial;		
+		text-decoration: none;
+	}
+	#coming_soon{
+		color: #c71616;
+		font-size: 3em;
+		font-weight: bold;
+		display: block;
+		padding: .2em .2em .2em .8em;
+		font-family: arial;
+	}
+	#flash, #flashContent
+	{
+		margin:				0 auto;
+		padding:			0;
+		width: 			98em;
+		height: 41em;
+		background-color: 	transparent;
+	}
+	#flashContent {
+		margin: 1em 0 2em 0;
+	}
+	#dp{
+		float: left;
+		background: transparent url(/images/copy/dp-home-logo.png) no-repeat;
+		width: 15.5em;
+		height: 2.5em;
+		margin-left: 1em;
+		margin-top: 1.4em;
+		margin-bottom: .6em;
+	}
+	
+	#neocon{
+		float: right;
+		background: transparent url(/images/copy/neocon-home-logo.png) no-repeat;
+		width: 8.3em;
+		height: 3.1em;	
+		margin-right: 1em;	
+		margin-top: 1.4em;
+		margin-bottom: .6em;
+	}
+	#neocon a, #dp a{
+		text-indent: -9999px;
+	}
+	
+	</style>	
+  <script language="javascript" type="text/javascript">
+		var url												= '/flash/stream.swf';
+		var expressInstallURL								= '/flash/expressInstall.swf';
+    var flashvars 										= {};
+		// Local
+		<% if Rails.env.development? %>
+		flashvars.baseURL									= '/' // 'http://localhost/Clients/RusYusupov/001-TwitterFullscreenApplication/Web/';
+		<% elsif Rails.env.production? %>
+		flashvars.baseURL									= 'http://tweefle.neocon.designerpages.com/' // 'http://localhost/Clients/RusYusupov/001-TwitterFullscreenApplication/Web/';
+		<% end %>		
+		flashvars.twitter 								= 'stream/feed.xml';
+		flashvars.screen_id									= "homepage";
+		flashvars.limit											= "10"
+		flashvars.web 											= 'false'
+		// Stage
+		//flashvars.baseURL									= 'http://stage.pixelbacon.com/CommercialPop/001-TwitterFullscreenApplication/';
+		var params 											= {};
+		params.wmode 										= "gpu";
+		params.quality										= 'high'; //'autoHigh';
+		params.menu 										= "false";
+		params.scale 										= "noscale";
+		params.salign 										= "tl";
+		params.swliveconnect 								= "true";
+		params.allowFullscreen 								= "true";
+		params.allowScriptAccess 							= "always";
+		params.allowNetworking 								= "all";
+		var attributes 										= {};
+		flashID					 							= "cp_twitter";
+		attributes.id			 							= "cp_twitter";
+		attributes.name 									= "cp_twitter";
+		swfobject.embedSWF(url, 'flash', "100%", "100%", "9.0.28", expressInstallURL, flashvars, params, attributes);
+  </script></head>
+<body>
+	<div id="wrapper">
+		<h1>Live Twitter Buzz From NeoCon 2011</h1>
+		<h2>BROUGHT TO YOU BY DESIGNERPAGES.COM</h2>
+	
+		<div id='flashContent'><div id='flash'>My flash content goes here</div></div>
+		
+    <!-- <div id="info" style="width: 48.2em; height: 30.6em; background: transparent url(/images/interface/backgrounds/site-module.png) no-repeat; float: left;" > -->
+      <!-- <h3>What&#39;s a Tweefle?</h3>
+      <strong>A Tweefle is a Twitter raffle. Each tweet is like a raffle ticket. The more tweets, the more chances to win.</strong>
+      <p>We&#39;ve scheduled six raffles for #neocon10. When one raffle ends, the next raffle immediately begins. We will announce a winner via live drawing every day at 12:30PM and 4:30PM at the Designer Pages HQ (Booth 7-3094B).</p>
+      <a href="http://twitter.com/home?status=%23IIDEX09">Tweet #neocon10!</a> -->
+    <!-- </div> -->
+		
+		<div id="leaderboard" style="width: 48.2em; height: 30.6em; background: transparent url(/images/interface/backgrounds/site-module.png) no-repeat; float: right;">
+			<h3>Most Active People</h3>
+			<style>
+			th {color: #999999; font-size: 1.1em; border-bottom: .1em solid #e5e5e5; padding-bottom: .4em;}
+			th.pos {width: 4em; padding-left: 1.4em;}
+			th.username {width: 7.2em;}
+			th.latest {width: 27.6em; padding-left: 1em;}
+			th.count {width: 6.2em;}
+			td {
+				border-bottom: .1em solid #e5e5e5; padding-top: .1em; padding-bottom: .1em;
+			}
+			td.pos {
+				background:transparent url(/images/interface/backgrounds/red-circle.png) no-repeat scroll 1em 0.4em;
+				color:#FFFFFF;
+				font-family:arial;
+				font-size:1.2em;
+				font-weight:bold;
+				padding-left:1.8em;
+				padding-top:0.7em;
+			}
+			td.username a{
+				display: block;
+				padding: 1.2em 0 1em 0;	
+				font-size: 1.1em;
+				color: #000;
+				font-weight: bold;
+				text-decoration: none;
+			}
+			td.latest {
+				padding-left: 1.2em;
+			}
+			td.count {
+				font-weight: bold;
+			}
+			</style>
+			<!-- <strong>Coming soon!</strong> -->
+			<table cellspacing="0" border="0" cellpadding="0" style="padding-left: 1em;">
+				<tr>
+					<th class="pos">Pos</th>
+					<th class="username">Username</th>
+					<th class="latest">Latest tweet</th>
+					<th class="count">Tweets</th>
+				</tr>
+				<% @leaders.each_with_index do |person, i|%>
+				<tr>
+					<td class="pos"><%= i+1 -%></td>
+					<td class="username"><%= link_to person.twitter_user_name, person.twitter_profile_url -%></td>
+					<td class="latest"><%= truncate(person.latest_tweet.processed_tweet_text, :length => 50) if person.latest_tweet -%></td>
+					<td class="count"><%= person.approved_tweets_count -%></td>
+				</tr>
+				<% end %>
+			</table>
+		</div>
+		
+		<div id="footer" style="clear: both">
+			<div id="dp"><a href="http://www.designerpages.com">Designer Pages</a></div>
+			<div id="neocon"><a href="http://www.neocon.com">NeoCon East</a></div>			
+		</div>
+	</div>
+	<script type="text/javascript">
+	var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+	document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+	</script>
+	<script type="text/javascript">
+	try {
+	var pageTracker = _gat._getTracker("UA-230918-18");
+	pageTracker._trackPageview();
+	} catch(err) {}</script>
+</body>
+</html> 

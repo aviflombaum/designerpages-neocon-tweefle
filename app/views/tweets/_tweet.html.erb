@@ -1,0 +1,37 @@
+<li class="clearfix person-<%= tweet.author.id -%>" id="tweet_<%= tweet.id -%>">
+		<span class="person">
+			<fieldset>
+		<%= link_to image_tag(tweet.from_twitter_user_profile_image_url, :alt => tweet.author.twitter_user_name, :width => 48, :height => 48), tweet.author.twitter_profile_url unless tweet.from_twitter_user_profile_image_url.nil? %>
+
+			<p>
+				<%= link_to tweet.from_twitter_user_name, person_path(tweet.author) -%>
+				<em class="sent"><%= tweet.author.sent_tweets_count -%></em>
+				<em class="received"><%= tweet.author.received_tweets_count -%></em>
+				<em class="approved"><%= tweet.author.approved_tweets_count -%></em>
+				<em class="spam"><%= tweet.author.spam_tweets_count -%></em>
+			</p>
+			</fieldset>
+			</span>
+
+<span class="tweet">
+		<fieldset>
+			<textarea rows="3" cols="40" readonly="true"><%= tweet.processed_tweet_text -%></textarea>
+		</fieldset>
+</span>
+	
+<span class="images">
+		<fieldset>
+			<% unless tweet.images.empty? -%>
+			<ul>
+				<% for image in tweet.images -%>
+					<li>
+						<%= link_to image_tag(image.public_filename(:thumb_cropped), :class =>"thumb"), 				
+							image.public_filename, :class => "zoom", :target => "_blank" -%>
+					</li>
+				<% end -%>
+			</ul>
+			<% end %>
+
+		</fieldset>
+</span>		
+</li>
